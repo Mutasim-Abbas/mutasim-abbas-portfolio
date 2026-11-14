@@ -93,10 +93,13 @@ export function Terminal({ onOpen }: TerminalProps) {
       setLines([]);
       return;
     }
+    // Run the command first: `open` changes the desktop's state, and that must
+    // not happen inside this component's own state updater.
+    const output = answer(command);
     setLines((previous) => [
       ...previous,
       { input: true, text: command },
-      { input: false, text: answer(command) },
+      { input: false, text: output },
     ]);
   };
 
