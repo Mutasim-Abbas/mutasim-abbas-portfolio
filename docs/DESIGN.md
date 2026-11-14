@@ -558,9 +558,12 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
   (`public/models/README.md`). They keep their own material colours — steel, brown leather, an
   orange lamp, a green plant. §12.1's one-accent rule governs the *interface*; a photograph of a
   room is allowed to contain a lamp.
-- **Built in code:** monitor, keyboard, mouse, three stacked books, boxing gloves on a wall hook,
-  and a wall-mounted row of sorting bars. The bars and the monitor's faint spill on the desk are
-  the only places `--accent #5ED29C` appears in the room.
+- **Built in code:** monitor, keyboard, mouse, three stacked books, and boxing gloves on a wall
+  hook. The monitor's faint spill on the desk is the only place `--accent #5ED29C` appears in the
+  room.
+- **On the wall:** a framed photograph of an F-15 above the clouds, centred over the monitor
+  (public domain; `public/wall/README.md`). It replaced a row of self-sorting bars on
+  2026-11-14, at Mutasim's request.
 - **Nothing else.** No clutter: every object is either furniture or says something about Mutasim.
 - **The screen** is a live page in an iframe placed on the monitor glass, not a screenshot:
   the desktop of §14 (`/desktop`). It is inert until the `screen` state, then fully interactive.
@@ -601,14 +604,14 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
 | | Reference | Ours |
 |---|---|---|
 | Structure | Desktop icons, one main window, sidebar of sections, taskbar with clock | Same |
-| Chrome | Windows 95: grey bevels, blue title bar, teal wallpaper | Flat 2px ink outlines with hard offset shadows; green title bar; deep-green dotted wallpaper |
+| Chrome | Windows 95: grey bevels, blue title bar, teal wallpaper | Flat 2px ink outlines with hard offset shadows; green title bar; a wallpaper of hills at first light in the brand greens, drawn as an SVG |
 | Type | Bitmap UI font, chunky display serif | JetBrains Mono for everything, Instrument Serif for headings (§2 families, nothing new) |
 | Extras | Games (Doom, Oregon Trail…) | A terminal that answers from the site's content, one window per star project, credits |
 
 ### 14.2 Tokens (scoped to `.os-root`, in `app/desktop/desktop.css`)
 | Token | Value | Use |
 |---|---|---|
-| `--os-wall` | `#12382c` | wallpaper |
+| `--os-wall` | `#12382c` | behind the wallpaper (`public/wallpaper.svg`) until it loads |
 | `--os-ink` | `#111715` | text, every border |
 | `--os-paper` | `#f3f0e7` | window body |
 | `--os-chrome` | `#dbd7cb` | taskbar, buttons |
