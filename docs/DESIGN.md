@@ -562,8 +562,8 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
   and a wall-mounted row of sorting bars. The bars and the monitor's faint spill on the desk are
   the only places `--accent #5ED29C` appears in the room.
 - **Nothing else.** No clutter: every object is either furniture or says something about Mutasim.
-- **The screen** is the live site (`/site`) in an iframe placed on the monitor glass, not a
-  screenshot. It is inert until the `screen` state, then fully interactive.
+- **The screen** is a live page in an iframe placed on the monitor glass, not a screenshot:
+  the desktop of §14 (`/desktop`). It is inert until the `screen` state, then fully interactive.
 
 ### 13.3 Chrome (DOM over the canvas)
 - Top-left: name, role, local time — `.label-mono`, glass pills, 12px radius.
@@ -587,3 +587,46 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
 - Enter starts and sits down; Esc stands back up — also when focus is inside the site.
 - The canvas is `aria-hidden`; the entrance carries a text summary and a link to `/site` for
   screen readers and for visitors without JavaScript.
+
+---
+
+## 14. The Desktop (what is on the monitor)
+
+> Added 2026-11-14. Reference: the desktop inside henryheffernan.com — a windowed "showcase" with
+> a sidebar, desktop icons and a taskbar. Take the *structure*; the look is ours.
+
+**One line:** _a small operating system whose only job is to show Mutasim's work._
+
+### 14.1 What is the same as the reference, and what is not
+| | Reference | Ours |
+|---|---|---|
+| Structure | Desktop icons, one main window, sidebar of sections, taskbar with clock | Same |
+| Chrome | Windows 95: grey bevels, blue title bar, teal wallpaper | Flat 2px ink outlines with hard offset shadows; green title bar; deep-green dotted wallpaper |
+| Type | Bitmap UI font, chunky display serif | JetBrains Mono for everything, Instrument Serif for headings (§2 families, nothing new) |
+| Extras | Games (Doom, Oregon Trail…) | A terminal that answers from the site's content, one window per star project, credits |
+
+### 14.2 Tokens (scoped to `.os-root`, in `app/desktop/desktop.css`)
+| Token | Value | Use |
+|---|---|---|
+| `--os-wall` | `#12382c` | wallpaper |
+| `--os-ink` | `#111715` | text, every border |
+| `--os-paper` | `#f3f0e7` | window body |
+| `--os-chrome` | `#dbd7cb` | taskbar, buttons |
+| `--os-title` | `#1e6a4b` | active title bar (white text, 6.5:1) |
+| `--os-accent` | `#5ed29c` | hover, focus ring — the brand green |
+| `--os-link` | `#17603f` | links on paper (6.6:1) |
+
+The window body is **light** on purpose: it is a document on a retro desktop, and it reads
+against the pale studio around the monitor. The dark theme of §1 still governs `/site`.
+
+### 14.3 Rules
+- **One root size.** `.os-root` sets `font-size: clamp(11px, 1.15vw, 15px)` and everything else is
+  in `em`, so the desktop fits whatever size the monitor frame is.
+- **Windows** are positioned and sized in percent of the desktop area. They drag by the title bar,
+  minimise, maximise (button or double-click) and close. A minimised window stays mounted.
+- **Single click** opens an icon. This is a portfolio, not a file manager.
+- **Showcase** opens by itself, with five pages: home, about, skills, projects, contact.
+- **Content** comes from `lib/content.ts` only — the showcase, the project windows and the
+  terminal cannot disagree with `/site`.
+- **Menu** lists every app, then "Plain site" and, when framed by the entrance, "Stand up".
+- `/desktop` is `noindex` with its canonical at `/site`.
