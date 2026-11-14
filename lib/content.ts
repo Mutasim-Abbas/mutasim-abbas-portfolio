@@ -22,6 +22,10 @@ export const LINKS = {
   instagram: "https://www.instagram.com/mutasimabbas_/",
 } as const;
 
+/** One-line introduction, as it reads in the hero. */
+export const INTRO =
+  "Software engineering student building fast, well-tested web applications with React, TypeScript, and Python — focused on clean code and thoughtful, accessible interfaces.";
+
 export const NAV_ITEMS = [
   { label: "PROJECTS", href: "#projects" },
   { label: "ABOUT", href: "#about" },
