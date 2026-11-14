@@ -3,6 +3,7 @@
  */
 import { LEVEL, type Graph } from "@/lib/sound/graph";
 import {
+  BELL_SCALE,
   CHORD_SECONDS,
   midiToHz,
   PROGRESSION,
@@ -104,7 +105,7 @@ const BELL_PARTIALS = [
 ] as const;
 
 /** One soft bell note at time `at`. `level` is a share of the usual loudness. */
-export function playBell(out: AudioNode, midi: number, at: number, level = 1) {
+function playBell(out: AudioNode, midi: number, at: number, level = 1) {
   const ctx = out.context;
   const hz = midiToHz(midi);
 
@@ -131,6 +132,20 @@ export function playBell(out: AudioNode, midi: number, at: number, level = 1) {
   }
 }
 
+/** Seconds between bell notes: far enough apart that each one is an event. */
+const BELL_GAP = { min: 3, max: 9 } as const;
+
+/**
+ * The next bell note: one or two steps up or down the scale from the last one,
+ * turning round at either end. Small steps make a line; random leaps would
+ * only make noise.
+ */
+function wander(degree: number) {
+  const step = (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.7 ? 1 : 2);
+  const next = degree + step;
+  return next < 0 || next >= BELL_SCALE.length ? degree - step : next;
+}
+
 /** How far ahead of the audio clock notes are booked (seconds)... */
 const LOOKAHEAD = 2.5;
 /** ...and how often the page checks whether more need booking. */
@@ -155,16 +170,33 @@ export function startMusic(graph: Graph): () => void {
 
   let chordAt = start + 0.1;
   let step = 0;
+  // The first bell waits until the first chord has arrived underneath it.
+  let bellAt = start + FADE_IN + 2;
+  let degree = 3;
 
   const book = () => {
     const now = ctx.currentTime;
     // If the timer was held up for longer than the lookahead, skip the gap
     // rather than play a burst of late notes.
     if (chordAt < now) chordAt = now + 0.1;
+    if (bellAt < now) bellAt = now + 0.1;
+
     while (chordAt < now + LOOKAHEAD) {
       playChord(music, PROGRESSION[step % PROGRESSION.length], chordAt);
       chordAt += CHORD_SECONDS;
       step++;
+    }
+
+    while (bellAt < now + LOOKAHEAD) {
+      degree = wander(degree);
+      playBell(music, BELL_SCALE[degree], bellAt, 0.6 + Math.random() * 0.4);
+      // Now and then a second, quieter note answers the first.
+      if (Math.random() < 0.35) {
+        degree = wander(degree);
+        const answerAt = bellAt + 0.35 + Math.random() * 0.25;
+        playBell(music, BELL_SCALE[degree], answerAt, 0.5);
+      }
+      bellAt += BELL_GAP.min + Math.random() * (BELL_GAP.max - BELL_GAP.min);
     }
   };
 
