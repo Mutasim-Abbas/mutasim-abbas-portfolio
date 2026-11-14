@@ -1,16 +1,19 @@
 /**
  * The fixed part of the audio graph: where every voice ends up.
  *
- *   music ──┐
- *           ├─► master ─► limiter ─► speakers
- *   clicks ─┘
+ *   music ──┬──────────┐
+ *           └─► room ──┼─► master ─► limiter ─► speakers
+ *   clicks ─┴──────────┘
  */
-import { noiseBuffer } from "@/lib/sound/buffers";
+import { impulseResponse, noiseBuffer } from "@/lib/sound/buffers";
 
 /** Bus levels. The music is a bed under the clicks, not a track. */
 export const LEVEL = {
   music: 0.3,
   clicks: 0.5,
+  /** How much of each bus is also sent through the reverb. */
+  musicRoom: 0.55,
+  clicksRoom: 0.07,
 } as const;
 
 export type Graph = {
@@ -54,6 +57,20 @@ export function buildGraph(): Graph | null {
   const clicks = ctx.createGain();
   clicks.gain.value = LEVEL.clicks;
   clicks.connect(master);
+
+  // One room for everything: the music sends a lot into it, the clicks just
+  // enough that they are heard in the same place.
+  const room = ctx.createConvolver();
+  room.buffer = impulseResponse(ctx);
+  room.connect(master);
+
+  const musicSend = ctx.createGain();
+  musicSend.gain.value = LEVEL.musicRoom;
+  music.connect(musicSend).connect(room);
+
+  const clicksSend = ctx.createGain();
+  clicksSend.gain.value = LEVEL.clicksRoom;
+  clicks.connect(clicksSend).connect(room);
 
   return { ctx, master, music, clicks, noise: noiseBuffer(ctx) };
 }
