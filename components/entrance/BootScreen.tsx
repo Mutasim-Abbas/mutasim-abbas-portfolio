@@ -101,8 +101,8 @@ export function BootScreen({ status, onStart }: BootScreenProps) {
         </div>
 
         <p className="label-mono mt-6 text-text-muted">
-          Press Enter to start. The plain site has everything, without the
-          room.
+          Press Enter to start. The room has sound, with a switch at the top
+          right. The plain site has everything, without the room.
         </p>
       </div>
     </motion.div>
