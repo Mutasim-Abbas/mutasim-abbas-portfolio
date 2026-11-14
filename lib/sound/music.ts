@@ -1,7 +1,13 @@
 /**
  * The room's music, generated note by note. Spec: docs/DESIGN.md §13.6.
  */
-import { CHORD_SECONDS, midiToHz, type Chord } from "@/lib/sound/notes";
+import { LEVEL, type Graph } from "@/lib/sound/graph";
+import {
+  CHORD_SECONDS,
+  midiToHz,
+  PROGRESSION,
+  type Chord,
+} from "@/lib/sound/notes";
 
 type Layer = { type: OscillatorType; cents: number; level: number };
 
@@ -75,7 +81,7 @@ function hold(
 const PAD_PAN = [-0.5, 0.3, -0.25, 0.55];
 
 /** Starts `chord` at time `at` on the audio clock: four pad voices and a root. */
-export function playChord(out: AudioNode, chord: Chord, at: number) {
+function playChord(out: AudioNode, chord: Chord, at: number) {
   chord.pad.forEach((midi, voice) =>
     hold(out, midi, at, PAD.level, PAD_LAYERS, PAD_PAN[voice])
   );
@@ -123,4 +129,52 @@ export function playBell(out: AudioNode, midi: number, at: number, level = 1) {
     oscillator.stop(at + BELL.attack + decay * 7);
     oscillator.onended = () => gain.disconnect();
   }
+}
+
+/** How far ahead of the audio clock notes are booked (seconds)... */
+const LOOKAHEAD = 2.5;
+/** ...and how often the page checks whether more need booking. */
+const TICK_MS = 1000;
+/** Seconds the music takes to arrive once it starts. */
+const FADE_IN = 5;
+
+/**
+ * Starts the music and returns a function that stops it.
+ *
+ * Notes are booked on the audio clock a little ahead of time, from a timer
+ * that only has to wake up now and then: the audio thread plays them on time
+ * even while the page is busy drawing the room. While the context is suspended
+ * (sound off, tab hidden) its clock stands still, so nothing piles up.
+ */
+export function startMusic(graph: Graph): () => void {
+  const { ctx, music } = graph;
+  const start = ctx.currentTime;
+  music.gain.cancelScheduledValues(start);
+  music.gain.setValueAtTime(0, start);
+  music.gain.linearRampToValueAtTime(LEVEL.music, start + FADE_IN);
+
+  let chordAt = start + 0.1;
+  let step = 0;
+
+  const book = () => {
+    const now = ctx.currentTime;
+    // If the timer was held up for longer than the lookahead, skip the gap
+    // rather than play a burst of late notes.
+    if (chordAt < now) chordAt = now + 0.1;
+    while (chordAt < now + LOOKAHEAD) {
+      playChord(music, PROGRESSION[step % PROGRESSION.length], chordAt);
+      chordAt += CHORD_SECONDS;
+      step++;
+    }
+  };
+
+  book();
+  const timer = window.setInterval(book, TICK_MS);
+
+  return () => {
+    window.clearInterval(timer);
+    const now = ctx.currentTime;
+    music.gain.cancelScheduledValues(now);
+    music.gain.setTargetAtTime(0, now, 0.3);
+  };
 }
