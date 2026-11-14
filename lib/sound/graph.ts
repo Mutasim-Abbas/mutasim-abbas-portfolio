@@ -2,20 +2,19 @@
  * The fixed part of the audio graph: where every voice ends up.
  *
  *   music ──┬──────────┐
- *           └─► room ──┼─► master ─► limiter ─► speakers
+ *           └─► room ──┼─► master ─► speakers
  *   clicks ─┴──────────┘
  */
 import { impulseResponse, noiseBuffer } from "@/lib/sound/buffers";
 
 /**
- * Bus levels. The music is a bed under the clicks, not a track. Set by
- * measuring the output in the browser: the first values (0.3 and 0.5) put the
- * music at -25 dBFS RMS and a mouse click at -6 dBFS peak, which is a track
- * and a snap. These aim for about -28 and -11.
+ * Bus levels, set by measuring the output in the browser rather than by
+ * guessing: the music is meant to average about -27 dBFS RMS and a mouse press
+ * to peak near -12 dBFS. The music is a bed under the clicks, not a track.
  */
 export const LEVEL = {
-  music: 0.22,
-  clicks: 0.28,
+  music: 0.34,
+  clicks: 0.55,
   /** How much of each bus is also sent through the reverb. */
   musicRoom: 0.55,
   clicksRoom: 0.07,
@@ -42,18 +41,12 @@ export function buildGraph(): Graph | null {
   if (typeof AudioContext === "undefined") return null;
   const ctx = new AudioContext({ latencyHint: "interactive" });
 
-  // A safety net, not an effect: it only works when several clicks land on
-  // top of each other.
-  const limiter = ctx.createDynamicsCompressor();
-  limiter.threshold.value = -10;
-  limiter.knee.value = 6;
-  limiter.ratio.value = 12;
-  limiter.attack.value = 0.003;
-  limiter.release.value = 0.25;
-  limiter.connect(ctx.destination);
-
+  // Straight to the speakers. A limiter sat here at first, as a safety net;
+  // measured in the browser, it ducked the first 50 ms after the context
+  // started, which is exactly when the click that started it plays. At these
+  // levels three clicks can land on top of the music without clipping.
   const master = ctx.createGain();
-  master.connect(limiter);
+  master.connect(ctx.destination);
 
   const music = ctx.createGain();
   music.gain.value = 0;
