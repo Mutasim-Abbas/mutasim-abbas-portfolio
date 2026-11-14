@@ -18,6 +18,7 @@ export type Sound = {
    * graph; browsers refuse to start one anywhere else.
    */
   wake: () => void;
+  /** The "Music" switch (§13.6). The clicks are not affected. */
   setMuted: (muted: boolean) => void;
   /** Whether the music should be playing. It starts as soon as it is allowed. */
   setMusic: (on: boolean) => void;
@@ -44,6 +45,7 @@ const inGesture = () => navigator.userActivation?.isActive ?? true;
 
 export function createSound(): Sound {
   let graph: Graph | null = null;
+  /** Whether the "Music" switch is off. The clicks play either way. */
   let muted = false;
   /** Whether the master is up, or on its way up. */
   let live = false;
@@ -52,13 +54,14 @@ export function createSound(): Sound {
   /** Set while the music is running. */
   let stopMusic: (() => void) | null = null;
 
-  // Nobody is listening to a tab they cannot see.
-  const audible = () => !muted && !document.hidden;
+  // Nobody is listening to a tab they cannot see. The music switch is not
+  // part of this: a muted room still clicks, so it stays awake.
+  const audible = () => !document.hidden;
 
   /** Brings the graph into line with what is wanted right now. */
   const sync = () => {
     if (!graph) return;
-    const { ctx, master } = graph;
+    const { ctx, master, musicGate } = graph;
     const want = audible();
 
     if (want !== live) {
@@ -72,9 +75,15 @@ export function createSound(): Sound {
     }
     if (want && ctx.state === "suspended") void ctx.resume();
 
-    // The music starts the first time it is both wanted and able to be heard.
-    // After that, muting only puts it to sleep; it picks up where it was.
-    if (want && musicWanted && !stopMusic) stopMusic = startMusic(graph);
+    // The music switch closes its own gate, so the clicks are untouched.
+    musicGate.gain.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, FADE);
+
+    // The music starts the first time it is wanted, switched on and able to
+    // be heard. A later mute only closes the gate: the band plays on quietly
+    // rather than stopping, so unmuting is seamless.
+    if (want && musicWanted && !muted && !stopMusic) {
+      stopMusic = startMusic(graph);
+    }
     if (!musicWanted && stopMusic) {
       stopMusic();
       stopMusic = null;
@@ -82,7 +91,6 @@ export function createSound(): Sound {
   };
 
   const wake = () => {
-    if (muted) return;
     if (!graph) {
       if (!inGesture()) return;
       graph = buildGraph();
@@ -92,9 +100,9 @@ export function createSound(): Sound {
 
   const setMuted = (next: boolean) => {
     muted = next;
-    // Switching sound on is itself a click, so the graph may be built here.
-    if (next) sync();
-    else wake();
+    // Flipping the switch is itself a click, so the graph may be built here.
+    wake();
+    sync();
   };
 
   const setMusic = (on: boolean) => {
