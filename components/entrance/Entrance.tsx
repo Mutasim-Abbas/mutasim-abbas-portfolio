@@ -1,0 +1,80 @@
+"use client";
+
+import { useCallback, useEffect, useReducer, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { BootScreen } from "@/components/entrance/BootScreen";
+import { Hud } from "@/components/entrance/Hud";
+import { detectTier, type Tier } from "@/lib/capability";
+import {
+  BOOT_PENDING,
+  isBooted,
+  nextPhase,
+  PLAIN_SITE_PATH,
+  PLAIN_SITE_QUERY,
+  type BootStep,
+} from "@/lib/entrance";
+
+/**
+ * The 3D entrance (§13). Owns the phase and the boot status; the canvas, the
+ * boot screen and the top bar are all driven from here.
+ */
+export function Entrance() {
+  const [phase, dispatch] = useReducer(nextPhase, "boot");
+  const [status, setStatus] = useState(BOOT_PENDING);
+  // null until the browser has been checked; the canvas waits for it.
+  const [tier, setTier] = useState<Tier | null>(null);
+
+  const mark = useCallback((step: BootStep) => {
+    setStatus((prev) => (prev[step] ? prev : { ...prev, [step]: true }));
+  }, []);
+
+  // Second line of defence behind the pre-paint redirect in app/page.tsx:
+  // covers client-side navigation here, and browsers with no WebGL at all.
+  useEffect(() => {
+    const detected = detectTier();
+    if (window.matchMedia(PLAIN_SITE_QUERY).matches || detected === "none") {
+      window.location.replace(PLAIN_SITE_PATH);
+      return;
+    }
+    setTier(detected);
+  }, []);
+
+  const ready = isBooted(status);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        dispatch("STAND");
+        return;
+      }
+      if (event.key !== "Enter") return;
+      // Let Enter activate whatever link or button has focus.
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("a, button")) return;
+      if (phase === "boot") {
+        if (ready) dispatch("START");
+      } else {
+        dispatch("SIT");
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase, ready]);
+
+  return (
+    <div className="fixed inset-0 overflow-hidden bg-bg">
+      {/* The canvas mounts here once `tier` is known. */}
+      <span hidden data-tier={tier ?? "pending"} data-mark={typeof mark} />
+
+      {phase !== "boot" && (
+        <Hud phase={phase} onStand={() => dispatch("STAND")} />
+      )}
+
+      <AnimatePresence>
+        {phase === "boot" && (
+          <BootScreen status={status} onStart={() => dispatch("START")} />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
