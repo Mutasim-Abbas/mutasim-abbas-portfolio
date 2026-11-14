@@ -12,9 +12,8 @@ const PITCH_X = 0.0225;
 const PITCH_Z = 0.0205;
 
 /**
- * Keyboard and mouse. The 70 keycaps are one instanced mesh, so they cost a
- * single draw call; they carry a little green emissive, as if backlit by the
- * same light as the screen.
+ * Keyboard and mouse, built in code. The 70 keycaps are one instanced mesh, so
+ * they cost a single draw call.
  */
 export function Keyboard() {
   const keys = useRef<InstancedMesh>(null);
@@ -40,7 +39,7 @@ export function Keyboard() {
 
   return (
     <group>
-      <group position={[-0.03, DESK.height, 0.17]} rotation-x={0.05}>
+      <group position={[-0.03, DESK.height, 0.14]} rotation-x={0.05}>
         <RoundedBox
           args={[0.335, 0.012, 0.118]}
           radius={0.004}
@@ -49,27 +48,27 @@ export function Keyboard() {
           castShadow
           receiveShadow
         >
-          <meshStandardMaterial color={INK.body} roughness={0.5} metalness={0.3} />
+          <meshStandardMaterial color={INK.body} roughness={0.5} />
         </RoundedBox>
-        <instancedMesh ref={keys} args={[undefined, undefined, COLUMNS * ROWS]}>
+        <instancedMesh
+          ref={keys}
+          args={[undefined, undefined, COLUMNS * ROWS]}
+          castShadow
+          receiveShadow
+        >
           <boxGeometry args={[0.019, 0.006, 0.017]} />
-          <meshStandardMaterial
-            color={INK.surface}
-            roughness={0.6}
-            emissive={INK.accent}
-            emissiveIntensity={0.06}
-          />
+          <meshStandardMaterial color={INK.keycap} roughness={0.65} />
         </instancedMesh>
       </group>
 
       {/* Mouse: a flattened, stretched sphere reads as a mouse at this size. */}
       <mesh
-        position={[0.27, DESK.height + 0.012, 0.19]}
+        position={[0.27, DESK.height + 0.012, 0.16]}
         scale={[0.03, 0.016, 0.05]}
         castShadow
       >
         <sphereGeometry args={[1, 24, 16]} />
-        <meshStandardMaterial color={INK.body} roughness={0.4} metalness={0.3} />
+        <meshPhysicalMaterial color={INK.body} roughness={0.35} clearcoat={0.4} />
       </mesh>
     </group>
   );

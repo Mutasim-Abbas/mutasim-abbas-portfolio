@@ -63,7 +63,7 @@ export function Monitor({ phase, pixels, onSiteLoad, onEscape }: MonitorProps) {
         position={[0, 0, -BODY_DEPTH / 2 - 0.001]}
         castShadow
       >
-        <meshStandardMaterial color={INK.body} roughness={0.45} metalness={0.35} />
+        <meshPhysicalMaterial color={INK.body} roughness={0.4} clearcoat={0.35} clearcoatRoughness={0.3} />
       </RoundedBox>
 
       {/* The dark glass, visible until the site fades in over it. */}
@@ -115,7 +115,7 @@ export function Monitor({ phase, pixels, onSiteLoad, onEscape }: MonitorProps) {
       {/* Power light on the lower bezel. */}
       <mesh position={[SCREEN.width / 2 - 0.02, -SCREEN.height / 2 - BEZEL / 2, 0.0005]}>
         <circleGeometry args={[0.0022, 12]} />
-        <meshBasicMaterial color={on ? INK.accent : "#1b2420"} />
+        <meshBasicMaterial color={on ? INK.accent : "#2a2d2c"} />
       </mesh>
 
       {/* Neck and foot. */}
@@ -124,7 +124,7 @@ export function Monitor({ phase, pixels, onSiteLoad, onEscape }: MonitorProps) {
         castShadow
       >
         <boxGeometry args={[0.05, standHeight + 0.08, 0.016]} />
-        <meshStandardMaterial color={INK.metal} roughness={0.35} metalness={0.8} />
+        <meshStandardMaterial color={INK.metal} roughness={0.32} metalness={0.9} />
       </mesh>
       <RoundedBox
         args={[0.26, 0.012, 0.18]}
@@ -134,7 +134,7 @@ export function Monitor({ phase, pixels, onSiteLoad, onEscape }: MonitorProps) {
         castShadow
         receiveShadow
       >
-        <meshStandardMaterial color={INK.metal} roughness={0.35} metalness={0.8} />
+        <meshStandardMaterial color={INK.metal} roughness={0.32} metalness={0.9} />
       </RoundedBox>
     </group>
   );

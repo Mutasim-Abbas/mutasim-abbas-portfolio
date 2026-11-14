@@ -5,9 +5,9 @@ import { INK } from "@/components/entrance/scene/palette";
 
 /** Bottom to top. Width × thickness × depth, and a slight twist on the stack. */
 const BOOKS = [
-  { size: [0.21, 0.03, 0.15], turn: 0.1, cover: "#121a17" },
-  { size: [0.19, 0.036, 0.14], turn: -0.09, cover: "#18221e" },
-  { size: [0.2, 0.024, 0.145], turn: 0.22, cover: "#0f1513" },
+  { size: [0.21, 0.03, 0.15], turn: 0.1, cover: "#1f3a2e" },
+  { size: [0.19, 0.036, 0.14], turn: -0.09, cover: "#2b2f2d" },
+  { size: [0.2, 0.024, 0.145], turn: 0.22, cover: "#d9d4c7" },
 ] as const;
 
 const BOARD = 0.004;
@@ -20,7 +20,7 @@ export function Books() {
   let y = DESK.height;
 
   return (
-    <group position={[0.62, 0, -0.2]}>
+    <group position={[0.7, 0, -0.22]}>
       {BOOKS.map(({ size: [width, thickness, depth], turn, cover }) => {
         const centre = y + thickness / 2;
         y += thickness;
@@ -42,7 +42,7 @@ export function Books() {
                 <meshStandardMaterial color={cover} roughness={0.7} />
               </mesh>
             ))}
-            <mesh position={[-width / 2 + BOARD / 2, 0, 0]}>
+            <mesh position={[-width / 2 + BOARD / 2, 0, 0]} castShadow>
               <boxGeometry args={[BOARD, thickness, depth]} />
               <meshStandardMaterial color={cover} roughness={0.7} />
             </mesh>

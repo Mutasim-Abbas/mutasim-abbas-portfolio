@@ -3,12 +3,12 @@
  * +x is to the right, +y is up, +z is toward the chair.
  */
 
+/** Measured from public/models/desk.glb, which is centred on the origin. */
 export const DESK = {
-  width: 1.8,
-  depth: 0.8,
+  width: 2,
+  depth: 0.947,
   /** Height of the top surface above the floor. */
-  height: 0.74,
-  thickness: 0.04,
+  height: 0.7875,
 } as const;
 
 /** The visible panel of the monitor: 16:10, roughly a 27-inch display. */
@@ -17,11 +17,11 @@ export const SCREEN = {
   height: 0.375,
   /** Centre of the panel. */
   y: DESK.height + 0.31,
-  z: -0.14,
+  z: -0.2,
 } as const;
 
 /** The wall sits just behind the back edge of the desk. */
-export const WALL_Z = -0.6;
+export const WALL_Z = -0.62;
 
 export const CAMERA_FOV = 35;
 
@@ -32,9 +32,9 @@ export type Pose = {
 
 export const POSES = {
   /** Where the camera waits during boot, and where the intro starts. */
-  wide: { position: [2.7, 2.15, 4.5], target: [0, 0.95, -0.1] },
+  wide: { position: [4.2, 3.0, 7.0], target: [-0.2, 0.7, 0.15] },
   /** Resting three-quarter view. */
-  desk: { position: [1.0, 1.38, 1.95], target: [0.04, 1.0, -0.12] },
+  desk: { position: [1.9, 1.85, 3.5], target: [-0.2, 0.7, 0.15] },
 } as const satisfies Record<string, Pose>;
 
 /** Share of the viewport height the screen fills once seated (§13.1). */

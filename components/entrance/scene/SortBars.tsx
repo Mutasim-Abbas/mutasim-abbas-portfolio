@@ -52,8 +52,8 @@ export function SortBars({ running }: SortBarsProps) {
   const width = COUNT * PITCH;
 
   return (
-    <group position={[-0.74, 1.4, WALL_Z + 0.012]}>
-      <mesh position={[0, -0.006, 0]}>
+    <group position={[-0.72, 1.52, WALL_Z + 0.014]}>
+      <mesh position={[0, -0.006, 0]} castShadow>
         <boxGeometry args={[width + 0.03, 0.012, 0.024]} />
         <meshStandardMaterial color={INK.metal} roughness={0.4} metalness={0.7} />
       </mesh>
@@ -63,16 +63,17 @@ export function SortBars({ running }: SortBarsProps) {
         const lit = active?.includes(slot) ?? false;
         return (
           <mesh
+            castShadow
             // Keyed by slot: the bars stay put and trade heights, as in VisSort.
             key={slot}
             position={[(slot - (COUNT - 1) / 2) * PITCH, height / 2, 0]}
           >
             <boxGeometry args={[BAR_WIDTH, height, 0.012]} />
             <meshStandardMaterial
-              color={INK.surface}
+              color={INK.accent}
               emissive={INK.accent}
-              emissiveIntensity={lit ? 1.5 : 0.5}
-              roughness={0.5}
+              emissiveIntensity={lit ? 1.1 : 0.25}
+              roughness={0.45}
             />
           </mesh>
         );

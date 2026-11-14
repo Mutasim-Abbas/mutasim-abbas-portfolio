@@ -1,20 +1,31 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { Dispatch } from "react";
+import { ContactShadows } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import type { Tier } from "@/lib/capability";
 import type { BootStep, EntranceAction, Phase } from "@/lib/entrance";
 import { CAMERA_FOV, POSES, screenPixels, seatedPose } from "@/lib/scene";
 import { Books } from "@/components/entrance/scene/Books";
 import { CameraRig } from "@/components/entrance/scene/CameraRig";
+import { Chair } from "@/components/entrance/scene/Chair";
 import { Desk } from "@/components/entrance/scene/Desk";
+import { Effects } from "@/components/entrance/scene/Effects";
 import { Gloves } from "@/components/entrance/scene/Gloves";
 import { Keyboard } from "@/components/entrance/scene/Keyboard";
 import { Lamp } from "@/components/entrance/scene/Lamp";
 import { Lights } from "@/components/entrance/scene/Lights";
 import { Monitor } from "@/components/entrance/scene/Monitor";
 import { INK } from "@/components/entrance/scene/palette";
+import { Plant } from "@/components/entrance/scene/Plant";
 import { Room } from "@/components/entrance/scene/Room";
 import { SortBars } from "@/components/entrance/scene/SortBars";
 
@@ -89,7 +100,7 @@ export default function DeskCanvas({
     >
       <Canvas
         aria-hidden
-        shadows={tier === "high"}
+        shadows={tier === "high" ? "soft" : false}
         dpr={[1, tier === "high" ? 2 : 1.5]}
         frameloop={idle ? "demand" : "always"}
         camera={{
@@ -100,8 +111,8 @@ export default function DeskCanvas({
         }}
         onCreated={() => mark("graphics")}
       >
-        <color attach="background" args={[INK.bg]} />
-        <fog attach="fog" args={[INK.bg, 4.5, 12]} />
+        <color attach="background" args={[INK.backdrop]} />
+        <fog attach="fog" args={[INK.backdrop, 10, 26]} />
 
         <CameraRig
           phase={phase}
@@ -109,10 +120,9 @@ export default function DeskCanvas({
           onIntroDone={onIntroDone}
           onSettled={setSettled}
         />
-        <Lights on={phase !== "boot"} />
+        <Lights on={phase !== "boot"} castShadow={tier === "high"} />
 
         <Room />
-        <Desk />
         <Monitor
           phase={phase}
           pixels={pixels}
@@ -120,12 +130,31 @@ export default function DeskCanvas({
           onEscape={onEscape}
         />
         <Keyboard />
-        <Lamp castShadow={tier === "high"} />
         <Books />
         <Gloves />
         <SortBars running={!idle} />
 
-        <FirstFrame onFrame={onFirstFrame} />
+        {/* The models suspend while they load; the boot screen's "scene" line
+            waits for the first frame drawn with all of them in place. */}
+        <Suspense fallback={null}>
+          <Desk />
+          <Lamp />
+          <Plant />
+          <Chair />
+          {/* Baked once: a soft pool of shade where things meet the floor. */}
+          <ContactShadows
+            position={[0, 0.003, 0]}
+            scale={9}
+            resolution={512}
+            blur={2.4}
+            opacity={0.42}
+            far={1.3}
+            frames={1}
+          />
+          <FirstFrame onFrame={onFirstFrame} />
+        </Suspense>
+
+        {tier === "high" && <Effects />}
       </Canvas>
     </div>
   );
