@@ -56,7 +56,8 @@
   gap: 1.1em;
 }
 
-.os-icon {
+/* Two classes, to outrank `.os-root button { color: inherit }` above. */
+.os-root .os-icon {
   display: grid;
   justify-items: center;
   gap: 0.35em;
