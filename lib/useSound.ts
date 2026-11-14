@@ -38,5 +38,40 @@ export function useSound(phase: Phase) {
     sound.current?.setMuted(next);
   }, [muted]);
 
-  return { muted, toggle };
+  /**
+   * Makes presses and keys in `target` audible, and returns a function that
+   * stops listening. The page on the monitor is a window of its own whose
+   * events never reach this one, so the entrance passes that in as well.
+   */
+  const listen = useCallback((target: Window) => {
+    const mouseDown = () => {
+      sound.current?.wake();
+      sound.current?.mouseDown();
+    };
+    const mouseUp = () => sound.current?.mouseUp();
+    const keyDown = (event: KeyboardEvent) => {
+      // A held key repeats on screen, but the switch under it clicks once.
+      if (event.repeat) return;
+      sound.current?.wake();
+      sound.current?.keyDown(event.key);
+    };
+    const keyUp = () => sound.current?.keyUp();
+
+    // In the capture phase, so a handler that stops the event cannot also
+    // silence it.
+    target.addEventListener("pointerdown", mouseDown, true);
+    target.addEventListener("pointerup", mouseUp, true);
+    target.addEventListener("keydown", keyDown, true);
+    target.addEventListener("keyup", keyUp, true);
+    return () => {
+      target.removeEventListener("pointerdown", mouseDown, true);
+      target.removeEventListener("pointerup", mouseUp, true);
+      target.removeEventListener("keydown", keyDown, true);
+      target.removeEventListener("keyup", keyUp, true);
+    };
+  }, []);
+
+  useEffect(() => listen(window), [listen]);
+
+  return { muted, toggle, listen };
 }
