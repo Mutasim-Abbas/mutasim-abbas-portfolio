@@ -12,7 +12,7 @@ const control = `${pill} transition-colors duration-200 hover:border-accent hove
 type HudProps = {
   phase: Phase;
   onStand: () => void;
-  /** Whether the room's sound (§13.6) is switched off. */
+  /** Whether the room's music (§13.6) is switched off. The clicks stay. */
   muted: boolean;
   onToggleSound: () => void;
 };
@@ -46,8 +46,10 @@ export function Hud({ phase, onStand, muted, onToggleSound }: HudProps) {
         </div>
 
         <div className="pointer-events-auto flex items-center gap-2">
-          {/* A switch, so the label stays "Sound" and the state is announced
-              as on or off; the icon says the same thing to the eye. */}
+          {/* A switch, so the label stays "Music" and the state is announced
+              as on or off; the icon says the same thing to the eye. It leaves
+              the clicks alone — they are the room's own noises, and there is
+              no switch on a real desk either. */}
           <button
             type="button"
             role="switch"
@@ -60,7 +62,7 @@ export function Hud({ phase, onStand, muted, onToggleSound }: HudProps) {
             ) : (
               <Volume2 size={14} aria-hidden className="text-accent" />
             )}
-            Sound
+            Music
           </button>
           {phase === "screen" && (
             <button type="button" onClick={onStand} className={control}>
