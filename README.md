@@ -31,7 +31,8 @@ pixel is one screen pixel.
   the boot screen. Once the camera settles the canvas renders on demand.
 - **Objects:** the desk, chair, lamp and plant are CC0 models from Poly Haven
   (`public/models/README.md`, 1.4 MB in total). The monitor, keyboard, three
-  books, boxing gloves and self-sorting bars (VisSort) are built in code.
+  books and boxing gloves are built in code. The framed F-15 over the monitor
+  is a public-domain U.S. Air Force photo (`public/wall/README.md`).
 - **Look:** a coded studio lighting rig, soft shadows and ambient occlusion —
   no HDRI or other runtime download.
 

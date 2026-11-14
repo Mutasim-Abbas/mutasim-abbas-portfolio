@@ -26,5 +26,5 @@ The lamp was then simplified to half its triangles
 under the 40k-triangle budget in `docs/DESIGN.md` §13.4. Together the four files
 are about 1.4 MB, down from 8.7 MB.
 
-The monitor, keyboard, books, boxing gloves and sorting bars are not models:
+The monitor, keyboard, books and boxing gloves are not models:
 they are built in code under `components/entrance/scene/`.

@@ -27,7 +27,7 @@ The locked direction above is opened in one place: the site is now entered throu
   described in the rest of this brief is what is on it. (First built as a dark monitor-lit room;
   changed on 2026-11-14 because it did not read as real.)
 - **Personal objects:** boxing gloves (four years in the ring), three books (three spoken
-  languages), and a wall piece of sorting bars (VisSort).
+  languages), and a framed photograph of an F-15 on the wall.
 - **On the monitor:** a small desktop "operating system" — icons, a windowed Showcase with a
   sidebar of sections, a taskbar and clock — after the desktop inside the reference site, in our
   own palette and type (`docs/DESIGN.md` §14). `/site` stays as the plain version.
