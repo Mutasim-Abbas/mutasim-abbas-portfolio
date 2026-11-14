@@ -67,3 +67,12 @@ export function mousePress(graph: Graph) {
 export function mouseRelease(graph: Graph) {
   tick(graph, { hz: 3600, q: 1.6, seconds: 0.014, level: 0.4 });
 }
+
+/** Up to 15% either way, so a run of keys does not sound like one key repeated. */
+const vary = () => 0.85 + Math.random() * 0.3;
+
+/** A key going down: lower and a little longer than the mouse. */
+export function keyPress(graph: Graph) {
+  tick(graph, { hz: 1500 * vary(), q: 1, seconds: 0.035, level: 0.7 });
+  knock(graph, { from: 190, to: 110, seconds: 0.045, level: 0.3 });
+}
