@@ -4,6 +4,7 @@
  * Spec: docs/DESIGN.md §13.6.
  */
 import { buildGraph, type Graph } from "@/lib/sound/graph";
+import { startMusic } from "@/lib/sound/music";
 
 export type Sound = {
   /**
@@ -12,6 +13,8 @@ export type Sound = {
    */
   wake: () => void;
   setMuted: (muted: boolean) => void;
+  /** Whether the music should be playing. It starts as soon as it is allowed. */
+  setMusic: (on: boolean) => void;
   /** Stops everything and gives the audio device back. */
   dispose: () => void;
 };
@@ -34,6 +37,9 @@ export function createSound(): Sound {
   /** Whether the master is up, or on its way up. */
   let live = false;
   let sleepTimer = 0;
+  let musicWanted = false;
+  /** Set while the music is running. */
+  let stopMusic: (() => void) | null = null;
 
   const audible = () => !muted;
 
@@ -53,6 +59,14 @@ export function createSound(): Sound {
       }
     }
     if (want && ctx.state === "suspended") void ctx.resume();
+
+    // The music starts the first time it is both wanted and able to be heard.
+    // After that, muting only puts it to sleep; it picks up where it was.
+    if (want && musicWanted && !stopMusic) stopMusic = startMusic(graph);
+    if (!musicWanted && stopMusic) {
+      stopMusic();
+      stopMusic = null;
+    }
   };
 
   const wake = () => {
@@ -71,11 +85,18 @@ export function createSound(): Sound {
     else wake();
   };
 
+  const setMusic = (on: boolean) => {
+    musicWanted = on;
+    sync();
+  };
+
   const dispose = () => {
     window.clearTimeout(sleepTimer);
+    stopMusic?.();
+    stopMusic = null;
     void graph?.ctx.close();
     graph = null;
   };
 
-  return { wake, setMuted, dispose };
+  return { wake, setMuted, setMusic, dispose };
 }
