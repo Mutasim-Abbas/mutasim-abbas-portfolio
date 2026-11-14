@@ -571,7 +571,8 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
 
 ### 13.3 Chrome (DOM over the canvas)
 - Top-left: name, role, local time — `.label-mono`, glass pills, 12px radius.
-- Top-right: "Plain site" link (always), "Back to desk" (in `screen`).
+- Top-right: "Plain site" link (always), "Back to desk" (in `screen`), and a "Sound" switch
+  (§13.6) whose icon shows whether the room is audible. The choice is remembered.
 - Bottom-centre: one hint line, `.label-mono`, `--text-muted`.
 
 ### 13.4 Budget and fallback
@@ -589,6 +590,9 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
 ### 13.5 Accessibility
 - START, the plain-site link and "Back to desk" are real focusable controls with visible focus.
 - Enter starts and sits down; Esc stands back up — also when focus is inside the site.
+- Sound that plays by itself needs a way to stop it (WCAG 1.4.2): the "Sound" switch is a real
+  `role="switch"` control, reachable by keyboard, and the boot screen says the room has sound
+  before any of it plays.
 - The canvas is `aria-hidden`; the entrance carries a text summary and a link to `/site` for
   screen readers and for visitors without JavaScript.
 
