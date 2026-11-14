@@ -123,7 +123,7 @@ export function Showcase({ onOpen }: ShowcaseProps) {
                 alt="Portrait of Mutasim Abbas in a dark suit and tie"
                 loading="lazy"
               />
-              <figcaption>Me, 2026.</figcaption>
+              <figcaption>That is me.</figcaption>
             </figure>
           </article>
         )}
@@ -232,10 +232,7 @@ export function Showcase({ onOpen }: ShowcaseProps) {
           <article className="os-doc">
             <p className="os-eyebrow">Say hello</p>
             <h2>Contact</h2>
-            <p>
-              The fastest way to reach me is email. I am open to internships,
-              junior roles and interesting projects.
-            </p>
+            <p>The fastest way to reach me is email.</p>
             <div className="os-callout">
               <Mail aria-hidden />
               <div>
