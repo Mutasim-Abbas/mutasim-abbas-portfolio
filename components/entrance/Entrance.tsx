@@ -12,6 +12,7 @@ import {
   nextPhase,
   PLAIN_SITE_PATH,
   PLAIN_SITE_QUERY,
+  STAND_MESSAGE,
   type BootStep,
 } from "@/lib/entrance";
 
@@ -44,6 +45,16 @@ export function Entrance() {
       return;
     }
     setTier(detected);
+  }, []);
+
+  // The desktop on the monitor can ask to stand up from its own menu.
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data === STAND_MESSAGE) dispatch("STAND");
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
   }, []);
 
   const ready = isBooted(status);
