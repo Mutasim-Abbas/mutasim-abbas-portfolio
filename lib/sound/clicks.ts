@@ -71,8 +71,20 @@ export function mouseRelease(graph: Graph) {
 /** Up to 15% either way, so a run of keys does not sound like one key repeated. */
 const vary = () => 0.85 + Math.random() * 0.3;
 
+/**
+ * Keys with a long cap and a stabiliser bar under it. On a real keyboard they
+ * sound deeper than the letters; the space bar is the one everybody knows.
+ * These are `KeyboardEvent.key` values.
+ */
+const WIDE_KEYS = new Set([" ", "Enter", "Backspace", "Tab", "Shift", "CapsLock"]);
+
 /** A key going down: lower and a little longer than the mouse. */
-export function keyPress(graph: Graph) {
+export function keyPress(graph: Graph, key: string) {
+  if (WIDE_KEYS.has(key)) {
+    tick(graph, { hz: 950 * vary(), q: 1, seconds: 0.05, level: 0.75 });
+    knock(graph, { from: 150, to: 85, seconds: 0.06, level: 0.4 });
+    return;
+  }
   tick(graph, { hz: 1500 * vary(), q: 1, seconds: 0.035, level: 0.7 });
   knock(graph, { from: 190, to: 110, seconds: 0.045, level: 0.3 });
 }
