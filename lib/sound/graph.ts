@@ -7,10 +7,15 @@
  */
 import { impulseResponse, noiseBuffer } from "@/lib/sound/buffers";
 
-/** Bus levels. The music is a bed under the clicks, not a track. */
+/**
+ * Bus levels. The music is a bed under the clicks, not a track. Set by
+ * measuring the output in the browser: the first values (0.3 and 0.5) put the
+ * music at -25 dBFS RMS and a mouse click at -6 dBFS peak, which is a track
+ * and a snap. These aim for about -28 and -11.
+ */
 export const LEVEL = {
-  music: 0.3,
-  clicks: 0.5,
+  music: 0.22,
+  clicks: 0.28,
   /** How much of each bus is also sent through the reverb. */
   musicRoom: 0.55,
   clicksRoom: 0.07,
