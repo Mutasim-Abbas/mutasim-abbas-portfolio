@@ -53,6 +53,13 @@ export function Credits() {
         .
       </p>
 
+      <h3>Sound</h3>
+      <p>
+        The music and the clicks are not recordings. The browser plays them
+        from a few hundred lines of code, one note at a time, so the music
+        never repeats exactly.
+      </p>
+
       <h3>Inspiration</h3>
       <p>
         The idea of a desk you sit down at comes from{" "}
