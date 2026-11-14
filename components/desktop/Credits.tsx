@@ -39,6 +39,20 @@ export function Credits() {
         ))}
       </ul>
 
+      <h3>Photograph</h3>
+      <p>
+        The F-15 on the wall is a U.S. Air Force photo by Staff Sgt. Samuel
+        Rogers, in the public domain, from{" "}
+        <a
+          href="https://commons.wikimedia.org/wiki/File:F-15,_71st_Fighter_Squadron,_in_flight.JPG"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Wikimedia Commons
+        </a>
+        .
+      </p>
+
       <h3>Inspiration</h3>
       <p>
         The idea of a desk you sit down at comes from{" "}
