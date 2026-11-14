@@ -555,8 +555,9 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
   softboxes as the environment, one directional key light for shadows). The boot screen stays
   dark; the room is the lights coming on.
 - **Real furniture.** Desk, chair, lamp and plant are CC0 models from Poly Haven
-  (`public/models/README.md`). They keep their own material colours — steel, brown leather, an
-  orange lamp, a green plant. §12.1's one-accent rule governs the *interface*; a photograph of a
+  (`public/models/README.md`). They keep their own material colours — steel, brown leather, a
+  green plant — except the lamp, whose orange paint is turned black in code (its wear texture is
+  kept; only the hue is removed). The chair and the lamp both face the desk. §12.1's one-accent rule governs the *interface*; a photograph of a
   room is allowed to contain a lamp.
 - **Built in code:** monitor, keyboard, mouse, three stacked books, and boxing gloves on a wall
   hook. The monitor's faint spill on the desk is the only place `--accent #5ED29C` appears in the
