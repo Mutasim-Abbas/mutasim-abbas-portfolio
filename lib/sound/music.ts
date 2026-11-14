@@ -14,8 +14,15 @@ const PAD_LAYERS: Layer[] = [
   { type: "triangle", cents: 6, level: 0.45 },
 ];
 
+/** The root under the pad: plainer, so it grounds the chord without beating. */
+const BASS_LAYERS: Layer[] = [
+  { type: "sine", cents: 0, level: 1 },
+  // The triangle's overtones are what small laptop speakers actually play.
+  { type: "triangle", cents: 0, level: 0.3 },
+];
+
 /** Seconds to fade a note in and out, and how loud it gets. */
-const PAD = { attack: 4, release: 6, level: 0.11 } as const;
+const PAD = { attack: 4, release: 6, level: 0.11, bass: 0.1 } as const;
 
 /**
  * One held note. It swells in, stays for the length of the chord, and fades
@@ -56,7 +63,8 @@ function hold(
   });
 }
 
-/** Starts the four pad voices of `chord` at time `at` on the audio clock. */
+/** Starts `chord` at time `at` on the audio clock: four pad voices and a root. */
 export function playChord(out: AudioNode, chord: Chord, at: number) {
   for (const midi of chord.pad) hold(out, midi, at, PAD.level, PAD_LAYERS);
+  hold(out, chord.bass, at, PAD.bass, BASS_LAYERS);
 }
