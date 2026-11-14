@@ -592,6 +592,24 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
 - The canvas is `aria-hidden`; the entrance carries a text summary and a link to `/site` for
   screen readers and for visitors without JavaScript.
 
+### 13.6 Sound
+> Added 2026-11-14, at Mutasim's request. Everything is generated in the browser with the Web
+> Audio API (`lib/sound/`): there are no audio files to load, and nothing to license.
+
+| Sound | When | How it is made |
+|---|---|---|
+| Music | From START on, in every state after `boot` | Four slow chords in C major (Fmaj7 → Cadd9 → Am7 → Gsus4, ten seconds each) as detuned sine and triangle voices, through a low-pass filter and a generated reverb. A sparse pentatonic bell line on top keeps it from sounding like a loop. |
+| Mouse click | Every pointer press and release, in the room and on the monitor | A slice of filtered noise about 20 ms long over a short low thump. The release is higher and quieter than the press. |
+| Key click | Every key press and release (a held key does not repeat) | The same recipe, lower. Space, Enter and the other wide keys are lower still. |
+
+- **Soft.** The music is a bed, not a track: it stays far below the clicks, and a limiter on the
+  master catches anything unexpected.
+- **Never before a gesture.** The audio context is created on the first click or key press, which
+  is also the only moment browsers allow it. The music fades in over a few seconds after START.
+- **Quiet when away.** The context is suspended while the tab is hidden and while sound is off, so
+  a muted room costs nothing.
+- **Only the room.** `/site`, and `/desktop` opened on its own, are silent.
+
 ---
 
 ## 14. The Desktop (what is on the monitor)
