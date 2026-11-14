@@ -536,23 +536,32 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
 > Added 2026-11-14. The site in §6 is unchanged; this is the room it now lives in.
 > Reference: henryheffernan.com for the *sequence* only (boot → desk → fly into the monitor).
 
-**One line:** _the terminal from §0, seen from across the room._
+**One line:** _a real desk in a bright studio, with the terminal from §0 on its monitor._
+
+> Revised 2026-11-14 after the first build: the dark, monitor-lit room read as moody but not as
+> real. Shadows and contact darkening are what make a render look real, and neither shows in the
+> dark — so the room is now pale and evenly lit, and the furniture is real models.
 
 ### 13.1 Sequence (four states)
 | State | What is on screen | How it ends |
 |---|---|---|
 | `boot` | Terminal window on the §6 backdrop. Lines report real load steps (WebGL context, scene, site). | START button or Enter |
-| `intro` | Dark room. The monitor powers on and floods the desk with green; camera dollies in. | Ends by itself (~3 s) |
+| `intro` | The studio from a distance. The monitor powers on; camera dollies in. | Ends by itself (~3 s) |
 | `desk` | Resting three-quarter view of the desk, slight pointer parallax. Hint: "Click to sit down". | Click anywhere / Enter |
 | `screen` | Camera faces the monitor; the screen fills ~86% of the viewport height and is interactive. | "Back to desk" or Esc |
 
 ### 13.2 Scene rules
-- **Dark, sparse, one light colour.** The monitor is the light source: `--accent #5ED29C`. The desk
-  lamp is neutral white at low intensity. No warm lamp, no second hue (§12.1 still holds).
-- **Objects:** desk, monitor, keyboard, mouse, lamp — plus three personal pieces: boxing gloves on
-  a wall hook, three stacked books, and a wall-mounted row of sorting bars. Nothing else.
-- **Materials:** matte near-blacks stepped from `--bg` to `--card-2`; metal only on the monitor
-  stand and lamp. Green appears as light and as emissive detail, never as paint.
+- **Bright and even.** Pale grey wall and floor, a coded studio rig (a pale dome and three
+  softboxes as the environment, one directional key light for shadows). The boot screen stays
+  dark; the room is the lights coming on.
+- **Real furniture.** Desk, chair, lamp and plant are CC0 models from Poly Haven
+  (`public/models/README.md`). They keep their own material colours — steel, brown leather, an
+  orange lamp, a green plant. §12.1's one-accent rule governs the *interface*; a photograph of a
+  room is allowed to contain a lamp.
+- **Built in code:** monitor, keyboard, mouse, three stacked books, boxing gloves on a wall hook,
+  and a wall-mounted row of sorting bars. The bars and the monitor's faint spill on the desk are
+  the only places `--accent #5ED29C` appears in the room.
+- **Nothing else.** No clutter: every object is either furniture or says something about Mutasim.
 - **The screen** is the live site (`/site`) in an iframe placed on the monitor glass, not a
   screenshot. It is inert until the `screen` state, then fully interactive.
 
@@ -562,7 +571,11 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
 - Bottom-centre: one hint line, `.label-mono`, `--text-muted`.
 
 ### 13.4 Budget and fallback
-- < 40k triangles, one shadow-casting light, `dpr` capped at 2 (1.5 on mid-tier hardware).
+- < 40k triangles (about 35k today: 29k in the four models, the rest built in code), one
+  shadow-casting light, `dpr` capped at 2 (1.5 on mid-tier hardware).
+- Ambient occlusion and soft shadow maps on high-tier hardware only; mid-tier gets the same room
+  with baked contact shadows and no post-processing.
+- Models total about 1.4 MB (meshopt + WebP) and load behind the boot screen.
 - Render on demand once the camera settles in `screen`, so scrolling the site is not competing
   with a 60 fps canvas.
 - **Never shown to:** viewports under 900px, coarse pointers, `prefers-reduced-motion: reduce`, or
