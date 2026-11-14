@@ -63,7 +63,7 @@ export function Lamp({ castShadow }: LampProps) {
         position={HEAD}
         target={target}
         color={INK.lamp}
-        intensity={1.6}
+        intensity={4.5}
         angle={0.62}
         penumbra={0.75}
         distance={3}

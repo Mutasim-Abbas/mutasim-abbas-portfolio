@@ -26,13 +26,13 @@ export function Lights({ on }: LightsProps) {
     const goal = on ? 1 : 0;
     power.current +=
       (goal - power.current) * (1 - Math.exp(-2.2 * Math.min(delta, 0.05)));
-    if (front.current) front.current.intensity = 1.1 * power.current;
-    if (back.current) back.current.intensity = 0.9 * power.current;
+    if (front.current) front.current.intensity = 1.3 * power.current;
+    if (back.current) back.current.intensity = 2.4 * power.current;
   });
 
   return (
     <>
-      <hemisphereLight args={["#cfe3da", "#050807", 0.35]} />
+      <hemisphereLight args={["#cfe3da", "#050807", 0.55]} />
       <pointLight
         ref={front}
         color={INK.accent}

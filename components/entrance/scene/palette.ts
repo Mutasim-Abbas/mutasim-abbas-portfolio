@@ -7,7 +7,7 @@ export const INK = {
   floor: "#0a0f0d",
   wall: "#0c1210",
   surface: "#111815",
-  body: "#0b0f0e",
+  body: "#141b18",
   metal: "#161d1a",
   leather: "#161d1a",
   trim: "#2a332f",
