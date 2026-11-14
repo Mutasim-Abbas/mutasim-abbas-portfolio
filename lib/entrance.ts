@@ -39,6 +39,12 @@ export const BOOT_PENDING: BootStatus = {
 export const isBooted = (status: BootStatus) =>
   status.graphics && status.scene && status.site;
 
+/**
+ * Posted by the desktop page to the entrance that frames it, when the visitor
+ * picks "Stand up" from the desktop's own menu.
+ */
+export const STAND_MESSAGE = "entrance:stand";
+
 /** Where everyone who cannot or should not get the 3D scene is sent. */
 export const PLAIN_SITE_PATH = withBase("/site");
 
