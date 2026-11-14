@@ -1,5 +1,5 @@
 /**
- * Remembers that the visitor switched the sound off, so the room does not
+ * Remembers that the visitor switched the music off, so the room does not
  * start playing at them again on their next visit.
  */
 const KEY = "ma:sound";

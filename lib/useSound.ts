@@ -6,8 +6,8 @@ import { createSound, type Sound } from "@/lib/sound/engine";
 import { readMuted, writeMuted } from "@/lib/sound/preference";
 
 /**
- * The room's sound, for the entrance (§13.6): music from START on, and a
- * switch that turns all of it off.
+ * The room's sound, for the entrance (§13.6): music from START on, clicks
+ * always, and a switch that turns the music off.
  */
 export function useSound(phase: Phase) {
   const sound = useRef<Sound | null>(null);
