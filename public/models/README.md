@@ -9,7 +9,7 @@ are credited here anyway.
 | `desk.glb` | [Metal Office Desk](https://polyhaven.com/a/metal_office_desk) | Ulan Cabanilla | 4,722 |
 | `lamp.glb` | [Desk Lamp Arm 01](https://polyhaven.com/a/desk_lamp_arm_01) | Kuutti Siitonen, Yann Kervran | 10,121 |
 | `plant.glb` | [Potted Plant 04](https://polyhaven.com/a/potted_plant_04) | James Ray Cock | 8,730 |
-| `chair.glb` | [Mid Century Lounge Chair](https://polyhaven.com/a/mid_century_lounge_chair) | Poly Haven | 5,752 |
+| `chair.glb` | [Mid Century Lounge Chair](https://polyhaven.com/a/mid_century_lounge_chair) | Kuutti Siitonen | 5,752 |
 
 ## How they were prepared
 
