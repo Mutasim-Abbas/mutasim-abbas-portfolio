@@ -25,9 +25,9 @@ import { Lamp } from "@/components/entrance/scene/Lamp";
 import { Lights } from "@/components/entrance/scene/Lights";
 import { Monitor } from "@/components/entrance/scene/Monitor";
 import { INK } from "@/components/entrance/scene/palette";
+import { Picture } from "@/components/entrance/scene/Picture";
 import { Plant } from "@/components/entrance/scene/Plant";
 import { Room } from "@/components/entrance/scene/Room";
-import { SortBars } from "@/components/entrance/scene/SortBars";
 
 /** Window size, and the site frame size that follows from it. */
 function useViewport() {
@@ -132,7 +132,6 @@ export default function DeskCanvas({
         <Keyboard />
         <Books />
         <Gloves />
-        <SortBars running={!idle} />
 
         {/* The models suspend while they load; the boot screen's "scene" line
             waits for the first frame drawn with all of them in place. */}
@@ -141,6 +140,7 @@ export default function DeskCanvas({
           <Lamp />
           <Plant />
           <Chair />
+          <Picture />
           {/* Baked once: a soft pool of shade where things meet the floor. */}
           <ContactShadows
             position={[0, 0.003, 0]}
