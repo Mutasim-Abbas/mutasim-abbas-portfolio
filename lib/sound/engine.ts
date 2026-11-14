@@ -52,7 +52,8 @@ export function createSound(): Sound {
   /** Set while the music is running. */
   let stopMusic: (() => void) | null = null;
 
-  const audible = () => !muted;
+  // Nobody is listening to a tab they cannot see.
+  const audible = () => !muted && !document.hidden;
 
   /** Brings the graph into line with what is wanted right now. */
   const sync = () => {
@@ -109,7 +110,10 @@ export function createSound(): Sound {
     if (graph && live) play(graph);
   };
 
+  document.addEventListener("visibilitychange", sync);
+
   const dispose = () => {
+    document.removeEventListener("visibilitychange", sync);
     window.clearTimeout(sleepTimer);
     stopMusic?.();
     stopMusic = null;
