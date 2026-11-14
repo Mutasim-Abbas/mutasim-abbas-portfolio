@@ -6,13 +6,7 @@ import { withBase } from "@/lib/content";
 
 export const DESKTOP_PATH = withBase("/desktop");
 
-export type AppId =
-  | "showcase"
-  | "vissort"
-  | "modus"
-  | "lumina"
-  | "terminal"
-  | "credits";
+export type AppId = "showcase" | "vissort" | "modus" | "lumina" | "terminal";
 
 export type AppMeta = {
   id: AppId;
@@ -33,7 +27,6 @@ export const APPS: AppMeta[] = [
   { id: "modus", title: "Modus", label: "Modus", x: 24, y: 11, w: 60, h: 80 },
   { id: "lumina", title: "Lumina Study", label: "Lumina", x: 28, y: 14, w: 60, h: 80 },
   { id: "terminal", title: "Terminal — mutasim@portfolio", label: "Terminal", x: 34, y: 18, w: 48, h: 60 },
-  { id: "credits", title: "Credits", label: "Credits", x: 40, y: 12, w: 42, h: 70 },
 ];
 
 export const APP_BY_ID = Object.fromEntries(

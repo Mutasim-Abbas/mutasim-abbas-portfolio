@@ -23,6 +23,8 @@ type MonitorProps = {
   pixels: { width: number; height: number };
   onSiteLoad: () => void;
   onEscape: () => void;
+  /** Makes the clicks and keys of a window audible; see useSound (§13.6). */
+  listen: (target: Window) => () => void;
 };
 
 /**
@@ -30,7 +32,13 @@ type MonitorProps = {
  * (§14). It is a real iframe placed in 3D, not a texture — inert until the
  * visitor sits down, then it clicks, scrolls and focuses like any page.
  */
-export function Monitor({ phase, pixels, onSiteLoad, onEscape }: MonitorProps) {
+export function Monitor({
+  phase,
+  pixels,
+  onSiteLoad,
+  onEscape,
+  listen,
+}: MonitorProps) {
   const frame = useRef<HTMLIFrameElement>(null);
   const on = phase !== "boot";
   const seated = phase === "screen";
@@ -47,9 +55,13 @@ export function Monitor({ phase, pixels, onSiteLoad, onEscape }: MonitorProps) {
   const escape = useRef(onEscape);
   escape.current = onEscape;
   const handleLoad = () => {
-    frame.current?.contentWindow?.addEventListener("keydown", (event) => {
+    const site = frame.current?.contentWindow;
+    site?.addEventListener("keydown", (event) => {
       if (event.key === "Escape") escape.current();
     });
+    // The same goes for its clicks and keys: without this, the computer would
+    // be the one silent thing in the room.
+    if (site) listen(site);
     onSiteLoad();
   };
 

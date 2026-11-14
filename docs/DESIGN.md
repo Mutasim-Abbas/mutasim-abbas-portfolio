@@ -571,7 +571,9 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
 
 ### 13.3 Chrome (DOM over the canvas)
 - Top-left: name, role, local time — `.label-mono`, glass pills, 12px radius.
-- Top-right: "Plain site" link (always), "Back to desk" (in `screen`).
+- Top-right: "Plain site" link (always), "Back to desk" (in `screen`), and a "Music" switch
+  (§13.6) whose icon shows whether the music is playing. The choice is remembered. The clicks
+  have no switch: they are the room's own noises, and they only sound when the visitor acts.
 - Bottom-centre: one hint line, `.label-mono`, `--text-muted`.
 
 ### 13.4 Budget and fallback
@@ -589,8 +591,31 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
 ### 13.5 Accessibility
 - START, the plain-site link and "Back to desk" are real focusable controls with visible focus.
 - Enter starts and sits down; Esc stands back up — also when focus is inside the site.
+- Sound that plays by itself needs a way to stop it (WCAG 1.4.2): the music is the only sound
+  that does, and the "Music" switch — a real `role="switch"` control, reachable by keyboard —
+  stops it. The boot screen says the room has sound before any of it plays. The clicks only
+  ever answer the visitor's own press.
 - The canvas is `aria-hidden`; the entrance carries a text summary and a link to `/site` for
   screen readers and for visitors without JavaScript.
+
+### 13.6 Sound
+> Added 2026-11-14, at Mutasim's request. Everything is generated in the browser with the Web
+> Audio API (`lib/sound/`): there are no audio files to load, and nothing to license.
+
+| Sound | When | How it is made |
+|---|---|---|
+| Music | From START on, in every state after `boot` | Four slow chords in C major (Fmaj7 → Cadd9 → Am7 → Gsus4, ten seconds each) as detuned sine and triangle voices, through a low-pass filter and a generated reverb. A sparse pentatonic bell line on top keeps it from sounding like a loop. |
+| Mouse click | Every pointer press and release, in the room and on the monitor | A slice of filtered noise about 20 ms long over a short low thump. The release is higher and quieter than the press. |
+| Key click | Every key press and release (a held key does not repeat) | The same recipe, lower. Space, Enter and the other wide keys are lower still. |
+
+- **Soft, and softer than the clicks.** The music is a bed, not a track: it averages about
+  -33 dBFS RMS, some 20 dB under a click's peak. The two sit on separate buses with separate
+  levels, measured in the browser, not guessed.
+- **Never before a gesture.** The audio context is created on the first click or key press, which
+  is also the only moment browsers allow it. The music fades in over a few seconds after START.
+- **Quiet when away.** The context is suspended while the tab is hidden. The "Music" switch
+  silences the music alone — the clicks answer the visitor's own actions, so they stay.
+- **Only the room.** `/site`, and `/desktop` opened on its own, are silent.
 
 ---
 
@@ -607,7 +632,7 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
 | Structure | Desktop icons, one main window, sidebar of sections, taskbar with clock | Same |
 | Chrome | Windows 95: grey bevels, blue title bar, teal wallpaper | Flat 2px ink outlines with hard offset shadows; green title bar; a wallpaper of hills at first light in the brand greens, drawn as an SVG |
 | Type | Bitmap UI font, chunky display serif | JetBrains Mono for everything, Instrument Serif for headings (§2 families, nothing new) |
-| Extras | Games (Doom, Oregon Trail…) | A terminal that answers from the site's content, one window per star project, credits |
+| Extras | Games (Doom, Oregon Trail…) | A terminal that answers from the site's content, one window per star project |
 
 ### 14.2 Tokens (scoped to `.os-root`, in `app/desktop/desktop.css`)
 | Token | Value | Use |

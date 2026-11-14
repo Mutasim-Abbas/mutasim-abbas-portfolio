@@ -60,6 +60,8 @@ export type DeskCanvasProps = {
   tier: Tier;
   mark: (step: BootStep) => void;
   dispatch: Dispatch<EntranceAction>;
+  /** Passed through to the monitor, for the page on its screen. */
+  listen: (target: Window) => () => void;
 };
 
 /**
@@ -71,6 +73,7 @@ export default function DeskCanvas({
   tier,
   mark,
   dispatch,
+  listen,
 }: DeskCanvasProps) {
   const viewport = useViewport();
   const pixels = useMemo(
@@ -128,6 +131,7 @@ export default function DeskCanvas({
           pixels={pixels}
           onSiteLoad={onSiteLoad}
           onEscape={onEscape}
+          listen={listen}
         />
         <Keyboard />
         <Books />

@@ -6,13 +6,11 @@ import {
   ArrowUpRight,
   BarChart3,
   BookOpen,
-  FileText,
   IdCard,
   LogOut,
   SquareTerminal,
   type LucideIcon,
 } from "lucide-react";
-import { Credits } from "@/components/desktop/Credits";
 import { ProjectApp } from "@/components/desktop/ProjectApp";
 import { Showcase } from "@/components/desktop/Showcase";
 import { Terminal } from "@/components/desktop/Terminal";
@@ -36,7 +34,6 @@ const ICONS: Record<AppId, LucideIcon> = {
   modus: Apple,
   lumina: BookOpen,
   terminal: SquareTerminal,
-  credits: FileText,
 };
 
 /**
@@ -67,7 +64,6 @@ export function Desktop() {
   const render = (id: AppId) => {
     if (id === "showcase") return <Showcase onOpen={open} />;
     if (id === "terminal") return <Terminal onOpen={open} />;
-    if (id === "credits") return <Credits />;
     const project = STAR_PROJECTS.find((p) => p.name === PROJECT_APPS[id]);
     return project ? <ProjectApp project={project} /> : null;
   };
