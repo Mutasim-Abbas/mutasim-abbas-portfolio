@@ -82,3 +82,45 @@ export function playChord(out: AudioNode, chord: Chord, at: number) {
   // The root stays in the middle.
   hold(out, chord.bass, at, PAD.bass, BASS_LAYERS);
 }
+
+/** Loudness of a bell, how fast it starts, and how long it rings (seconds). */
+const BELL = { level: 0.07, attack: 0.008, decay: 1.1 } as const;
+
+/**
+ * [frequency ratio, share of the level]. A fundamental, its octave, and a
+ * faint twelfth tuned a hair sharp: just enough to say "struck" rather than
+ * "beeped".
+ */
+const BELL_PARTIALS = [
+  [1, 1],
+  [2, 0.28],
+  [3.01, 0.07],
+] as const;
+
+/** One soft bell note at time `at`. `level` is a share of the usual loudness. */
+export function playBell(out: AudioNode, midi: number, at: number, level = 1) {
+  const ctx = out.context;
+  const hz = midiToHz(midi);
+
+  for (const [ratio, share] of BELL_PARTIALS) {
+    // Higher partials die away first, as they do on a real bar of metal.
+    const decay = BELL.decay / ratio;
+
+    const oscillator = ctx.createOscillator();
+    oscillator.frequency.value = hz * ratio;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, at);
+    gain.gain.linearRampToValueAtTime(
+      BELL.level * level * share,
+      at + BELL.attack
+    );
+    gain.gain.setTargetAtTime(0, at + BELL.attack, decay);
+    oscillator.connect(gain).connect(out);
+
+    oscillator.start(at);
+    // Seven time constants down is under a thousandth: silent, so stop there.
+    oscillator.stop(at + BELL.attack + decay * 7);
+    oscillator.onended = () => gain.disconnect();
+  }
+}
