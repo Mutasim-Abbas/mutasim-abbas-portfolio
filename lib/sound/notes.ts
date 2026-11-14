@@ -28,3 +28,10 @@ export const PROGRESSION: Chord[] = [
 
 /** How long each chord is held before the next one starts to fade in. */
 export const CHORD_SECONDS = 10;
+
+/**
+ * C major pentatonic over two octaves, from C5. Every one of these notes sits
+ * comfortably on all four chords, so the bell line can pick any of them at any
+ * time without sounding wrong.
+ */
+export const BELL_SCALE = [72, 74, 76, 79, 81, 84, 86, 88];
