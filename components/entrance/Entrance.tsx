@@ -33,7 +33,7 @@ export function Entrance() {
   // null until the browser has been checked; the canvas waits for it.
   const [tier, setTier] = useState<Tier | null>(null);
   // Music once the room is showing, and a click for every press and key (§13.6).
-  const { listen } = useSound(phase);
+  const { muted, toggle, listen } = useSound(phase);
 
   const mark = useCallback((step: BootStep) => {
     setStatus((prev) => (prev[step] ? prev : { ...prev, [step]: true }));
@@ -95,7 +95,12 @@ export function Entrance() {
       )}
 
       {phase !== "boot" && (
-        <Hud phase={phase} onStand={() => dispatch("STAND")} />
+        <Hud
+          phase={phase}
+          onStand={() => dispatch("STAND")}
+          muted={muted}
+          onToggleSound={toggle}
+        />
       )}
 
       <AnimatePresence>

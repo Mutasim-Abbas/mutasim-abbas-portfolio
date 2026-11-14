@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Volume2, VolumeX } from "lucide-react";
 import { PLAIN_SITE_PATH, type Phase } from "@/lib/entrance";
 import { useClock } from "@/lib/useClock";
 
@@ -12,6 +12,9 @@ const control = `${pill} transition-colors duration-200 hover:border-accent hove
 type HudProps = {
   phase: Phase;
   onStand: () => void;
+  /** Whether the room's sound (§13.6) is switched off. */
+  muted: boolean;
+  onToggleSound: () => void;
 };
 
 const HINTS: Partial<Record<Phase, string>> = {
@@ -20,10 +23,10 @@ const HINTS: Partial<Record<Phase, string>> = {
 };
 
 /**
- * The only DOM over the canvas (§13.3): who this is, what time it is, and the
- * two ways out — back to the desk, or to the plain site.
+ * The only DOM over the canvas (§13.3): who this is, what time it is, the
+ * sound switch, and the two ways out — back to the desk, or to the plain site.
  */
-export function Hud({ phase, onStand }: HudProps) {
+export function Hud({ phase, onStand, muted, onToggleSound }: HudProps) {
   const time = useClock();
   const hint = HINTS[phase];
 
@@ -43,6 +46,22 @@ export function Hud({ phase, onStand }: HudProps) {
         </div>
 
         <div className="pointer-events-auto flex items-center gap-2">
+          {/* A switch, so the label stays "Sound" and the state is announced
+              as on or off; the icon says the same thing to the eye. */}
+          <button
+            type="button"
+            role="switch"
+            aria-checked={!muted}
+            onClick={onToggleSound}
+            className={control}
+          >
+            {muted ? (
+              <VolumeX size={14} aria-hidden className="text-text-muted" />
+            ) : (
+              <Volume2 size={14} aria-hidden className="text-accent" />
+            )}
+            Sound
+          </button>
           {phase === "screen" && (
             <button type="button" onClick={onStand} className={control}>
               <ArrowLeft size={14} aria-hidden /> Back to desk
