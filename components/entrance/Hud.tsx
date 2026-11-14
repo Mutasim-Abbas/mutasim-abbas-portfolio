@@ -1,29 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PLAIN_SITE_PATH, type Phase } from "@/lib/entrance";
+import { useClock } from "@/lib/useClock";
 
 const pill =
   "label-mono inline-flex min-h-[32px] items-center gap-2 rounded-sm border border-[var(--border-strong)] bg-[rgba(10,16,14,0.72)] px-3 text-text-body backdrop-blur-md";
 
 const control = `${pill} transition-colors duration-200 hover:border-accent hover:text-accent`;
-
-/** Local time, minute resolution. Empty until mounted so SSR and client agree. */
-function useClock() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const format = new Intl.DateTimeFormat(undefined, {
-      hour: "numeric",
-      minute: "2-digit",
-    });
-    const tick = () => setTime(format.format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 15_000);
-    return () => window.clearInterval(id);
-  }, []);
-  return time;
-}
 
 type HudProps = {
   phase: Phase;
