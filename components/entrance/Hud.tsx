@@ -72,8 +72,8 @@ export function Hud({ phase, onStand }: HudProps) {
       </div>
 
       {hint && (
-        <p className="label-mono absolute inset-x-0 bottom-6 text-center text-text-muted">
-          {hint}
+        <p className="absolute inset-x-0 bottom-6 flex justify-center">
+          <span className={pill}>{hint}</span>
         </p>
       )}
     </div>
