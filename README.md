@@ -37,9 +37,9 @@ pixel is one screen pixel.
   no HDRI or other runtime download.
 - **Sound:** soft music from START on, and a click for every mouse press and
   key, in the room and on the monitor. All of it is generated with the Web
-  Audio API (`lib/sound/`), so there is no audio file to download. The "Sound"
-  switch in the top bar turns it off and remembers that; a hidden tab is
-  silent.
+  Audio API (`lib/sound/`), so there is no audio file to download. The "Music"
+  switch in the top bar turns the music off and remembers that — the clicks,
+  which only answer the visitor's own presses, stay. A hidden tab is silent.
 
 Spec: `docs/DESIGN.md` §13. Code: `components/entrance/`, `lib/scene.ts`,
 `lib/entrance.ts`, `lib/sound/`.
