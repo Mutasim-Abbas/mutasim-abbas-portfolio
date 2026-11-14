@@ -1,9 +1,9 @@
 /**
  * The fixed part of the audio graph: where every voice ends up.
  *
- *   music ──┬──────────┐
- *           └─► room ──┼─► master ─► speakers
- *   clicks ─┴──────────┘
+ *   music ─► gate ─┬──────────┐
+ *                  └─► room ──┼─► master ─► speakers
+ *   clicks ────────┴──────────┘
  */
 import { impulseResponse, noiseBuffer } from "@/lib/sound/buffers";
 
@@ -27,6 +27,11 @@ export type Graph = {
   master: GainNode;
   /** Where the music voices connect. Silent until the music fades itself in. */
   music: GainNode;
+  /**
+   * The "Music" switch. It sits after the music bus and before the reverb, so
+   * closing it silences the music and its tail and nothing else.
+   */
+  musicGate: GainNode;
   /** Where the click voices connect. */
   clicks: GainNode;
   /** Shared by every click voice. */
@@ -51,7 +56,8 @@ export function buildGraph(): Graph | null {
 
   const music = ctx.createGain();
   music.gain.value = 0;
-  music.connect(master);
+  const musicGate = ctx.createGain();
+  music.connect(musicGate).connect(master);
 
   const clicks = ctx.createGain();
   clicks.gain.value = LEVEL.clicks;
@@ -65,11 +71,11 @@ export function buildGraph(): Graph | null {
 
   const musicSend = ctx.createGain();
   musicSend.gain.value = LEVEL.musicRoom;
-  music.connect(musicSend).connect(room);
+  musicGate.connect(musicSend).connect(room);
 
   const clicksSend = ctx.createGain();
   clicksSend.gain.value = LEVEL.clicksRoom;
   clicks.connect(clicksSend).connect(room);
 
-  return { ctx, master, music, clicks, noise: noiseBuffer(ctx) };
+  return { ctx, master, music, musicGate, clicks, noise: noiseBuffer(ctx) };
 }
