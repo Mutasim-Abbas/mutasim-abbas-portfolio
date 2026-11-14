@@ -7,10 +7,33 @@ High-end single-page portfolio, designed and built as a working proof of skill.
 ## Stack
 
 Next.js 14 (App Router, static export) · TypeScript (strict) · Tailwind CSS ·
-Framer Motion · lucide-react. Self-hosted fonts via `@fontsource` (Plus Jakarta
+Framer Motion · lucide-react · three.js / React Three Fiber (entrance only).
+Self-hosted fonts via `@fontsource` (Plus Jakarta
 Sans, Inter Variable, Instrument Serif, JetBrains Mono). Single dark theme,
 code-green accent, liquid-glass surfaces, canvas particle field, reduced-motion
 fallbacks throughout.
+
+## Entrance
+
+On a desktop the site opens on a 3D desk scene (`/`): a terminal boot screen, a
+dark room lit by the monitor, and one click that flies the camera into the
+screen. What is on that screen is the real site — an iframe of `/site` placed
+on the monitor glass and sized so that, seated, one frame pixel is one screen
+pixel.
+
+- **Plain site:** `/site` is the whole portfolio with no WebGL. Viewports under
+  900px, touch devices, `prefers-reduced-motion` and browsers without WebGL are
+  sent there before first paint, and the entrance always shows a link to it.
+- **Keys:** Enter starts and sits down; Esc stands back up, also from inside
+  the site.
+- **Cost:** three.js is a lazy chunk, so it is not in the bundle that paints
+  the boot screen. Once the camera settles the canvas renders on demand.
+- **Objects:** boxing gloves, three books and self-sorting bars (VisSort) are
+  built in code. The desk and lamp are primitive stand-ins until CC0 models are
+  approved.
+
+Spec: `docs/DESIGN.md` §13. Code: `components/entrance/`, `lib/scene.ts`,
+`lib/entrance.ts`.
 
 ## Commands
 
