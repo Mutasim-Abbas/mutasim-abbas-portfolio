@@ -23,9 +23,9 @@
   font-size: clamp(11px, 1.15vw, 15px);
   line-height: 1.5;
   color: var(--os-ink);
-  background-color: var(--os-wall);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.5px);
-  background-size: 1.4em 1.4em;
+  /* --os-wall shows only until the wallpaper has loaded. The path is literal:
+     CSS url() is not rewritten by Next's basePath (see next.config.mjs). */
+  background: var(--os-wall) url("/wallpaper.svg") center / cover no-repeat;
   scrollbar-color: var(--os-ink) var(--os-chrome);
   scrollbar-width: thin;
 }
