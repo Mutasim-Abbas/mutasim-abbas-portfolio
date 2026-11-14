@@ -19,7 +19,7 @@ const CUFFS: { at: Point; lean: number; thumb: 1 | -1 }[] = [
  */
 export function Gloves() {
   return (
-    <group position={[0.98, 1.56, WALL_Z]}>
+    <group position={[0.8, 1.5, WALL_Z]}>
       {/* The hook: a peg out of the wall. */}
       <mesh position={[0, 0, 0.025]} rotation-x={Math.PI / 2}>
         <cylinderGeometry args={[0.007, 0.007, 0.05, 12]} />
