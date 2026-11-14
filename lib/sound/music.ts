@@ -34,7 +34,8 @@ function hold(
   midi: number,
   at: number,
   level: number,
-  layers: Layer[]
+  layers: Layer[],
+  pan = 0
 ) {
   const ctx = out.context;
   const end = at + CHORD_SECONDS + PAD.release;
@@ -44,7 +45,10 @@ function hold(
   envelope.gain.linearRampToValueAtTime(level, at + PAD.attack);
   envelope.gain.setValueAtTime(level, at + CHORD_SECONDS);
   envelope.gain.linearRampToValueAtTime(0, end);
-  envelope.connect(out);
+
+  const panner = ctx.createStereoPanner();
+  panner.pan.value = pan;
+  envelope.connect(panner).connect(out);
 
   layers.forEach((layer, index) => {
     const oscillator = ctx.createOscillator();
@@ -59,12 +63,22 @@ function hold(
     oscillator.start(at);
     oscillator.stop(end + 0.05);
     // Let go of the whole voice once it has finished sounding.
-    if (index === 0) oscillator.onended = () => envelope.disconnect();
+    if (index === 0) oscillator.onended = () => panner.disconnect();
   });
 }
 
+/**
+ * Where each pad voice sits between the left (-1) and right (1) speaker, low
+ * voice to high. Neighbouring notes go to opposite sides so the chord is wide
+ * without leaning either way.
+ */
+const PAD_PAN = [-0.5, 0.3, -0.25, 0.55];
+
 /** Starts `chord` at time `at` on the audio clock: four pad voices and a root. */
 export function playChord(out: AudioNode, chord: Chord, at: number) {
-  for (const midi of chord.pad) hold(out, midi, at, PAD.level, PAD_LAYERS);
+  chord.pad.forEach((midi, voice) =>
+    hold(out, midi, at, PAD.level, PAD_LAYERS, PAD_PAN[voice])
+  );
+  // The root stays in the middle.
   hold(out, chord.bass, at, PAD.bass, BASS_LAYERS);
 }
