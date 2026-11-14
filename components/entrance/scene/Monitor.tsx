@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { Html, RoundedBox } from "@react-three/drei";
-import { PLAIN_SITE_PATH, type Phase } from "@/lib/entrance";
+import { DESKTOP_PATH } from "@/lib/desktop";
+import type { Phase } from "@/lib/entrance";
 import { DESK, SCREEN } from "@/lib/scene";
 import { INK } from "@/components/entrance/scene/palette";
 
@@ -25,9 +26,9 @@ type MonitorProps = {
 };
 
 /**
- * The monitor, and on its glass the live site (§13.2). The site is a real
- * iframe of /site placed in 3D, not a texture: it is inert until the visitor
- * sits down, then it scrolls, links and focuses like any page.
+ * The monitor, and on its glass a live page (§13.2): the desktop at /desktop
+ * (§14). It is a real iframe placed in 3D, not a texture — inert until the
+ * visitor sits down, then it clicks, scrolls and focuses like any page.
  */
 export function Monitor({ phase, pixels, onSiteLoad, onEscape }: MonitorProps) {
   const frame = useRef<HTMLIFrameElement>(null);
@@ -91,8 +92,8 @@ export function Monitor({ phase, pixels, onSiteLoad, onEscape }: MonitorProps) {
         >
           <iframe
             ref={frame}
-            src={PLAIN_SITE_PATH}
-            title="Mutasim Abbas — portfolio site"
+            src={DESKTOP_PATH}
+            title="Mutasim Abbas — desktop"
             tabIndex={seated ? 0 : -1}
             onLoad={handleLoad}
             style={{ display: "block", width: "100%", height: "100%", border: 0 }}
