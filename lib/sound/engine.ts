@@ -3,6 +3,12 @@
  * room can be heard, and hides the browser's rules about when sound may start.
  * Spec: docs/DESIGN.md §13.6.
  */
+import {
+  keyPress,
+  keyRelease,
+  mousePress,
+  mouseRelease,
+} from "@/lib/sound/clicks";
 import { buildGraph, type Graph } from "@/lib/sound/graph";
 import { startMusic } from "@/lib/sound/music";
 
@@ -15,6 +21,11 @@ export type Sound = {
   setMuted: (muted: boolean) => void;
   /** Whether the music should be playing. It starts as soon as it is allowed. */
   setMusic: (on: boolean) => void;
+  mouseDown: () => void;
+  mouseUp: () => void;
+  /** `key` is the `KeyboardEvent.key` of the key that went down. */
+  keyDown: (key: string) => void;
+  keyUp: () => void;
   /** Stops everything and gives the audio device back. */
   dispose: () => void;
 };
@@ -90,6 +101,14 @@ export function createSound(): Sound {
     sync();
   };
 
+  /**
+   * Plays a click only while the room can be heard. One booked on a sleeping
+   * context would not be dropped: it would play late, when the context wakes.
+   */
+  const click = (play: (graph: Graph) => void) => {
+    if (graph && live) play(graph);
+  };
+
   const dispose = () => {
     window.clearTimeout(sleepTimer);
     stopMusic?.();
@@ -98,5 +117,14 @@ export function createSound(): Sound {
     graph = null;
   };
 
-  return { wake, setMuted, setMusic, dispose };
+  return {
+    wake,
+    setMuted,
+    setMusic,
+    mouseDown: () => click(mousePress),
+    mouseUp: () => click(mouseRelease),
+    keyDown: (key) => click((target) => keyPress(target, key)),
+    keyUp: () => click(keyRelease),
+    dispose,
+  };
 }
