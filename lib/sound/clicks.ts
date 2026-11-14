@@ -58,3 +58,12 @@ export function mousePress(graph: Graph) {
   tick(graph, { hz: 2600, q: 1.4, seconds: 0.022, level: 0.9 });
   knock(graph, { from: 320, to: 180, seconds: 0.03, level: 0.22 });
 }
+
+/**
+ * The button coming back up. On a real mouse this is the second half of the
+ * "click-click": higher, quieter, and with no knock, because nothing is being
+ * pushed into the desk.
+ */
+export function mouseRelease(graph: Graph) {
+  tick(graph, { hz: 3600, q: 1.6, seconds: 0.014, level: 0.4 });
+}
