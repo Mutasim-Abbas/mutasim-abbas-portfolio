@@ -8,7 +8,7 @@ export function Plant() {
   return (
     <Model
       url={MODELS.plant}
-      position={[-0.56, DESK.height, -0.2]}
+      position={[-0.5, DESK.height, -0.3]}
       rotation-y={0.6}
     />
   );
