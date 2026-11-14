@@ -88,3 +88,8 @@ export function keyPress(graph: Graph, key: string) {
   tick(graph, { hz: 1500 * vary(), q: 1, seconds: 0.035, level: 0.7 });
   knock(graph, { from: 190, to: 110, seconds: 0.045, level: 0.3 });
 }
+
+/** The key springing back: barely there, but typing sounds flat without it. */
+export function keyRelease(graph: Graph) {
+  tick(graph, { hz: 2300 * vary(), q: 1.2, seconds: 0.016, level: 0.16 });
+}
