@@ -1,31 +1,29 @@
-import { Backdrop } from "@/components/Backdrop";
-import { Nav } from "@/components/Nav";
-import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
-import { About } from "@/components/About";
-import { Skills } from "@/components/Skills";
-import { Projects } from "@/components/Projects";
-import { Footer } from "@/components/Footer";
+import { Entrance } from "@/components/entrance/Entrance";
+import { PLAIN_SITE_PATH, PLAIN_SITE_QUERY } from "@/lib/entrance";
+
+/**
+ * Runs before anything is painted. Phones, touch devices and reduced-motion
+ * visitors go straight to the plain site, so they never download the scene or
+ * see the boot screen flash past (§13.4).
+ */
+const toPlainSite = `(function(){try{if(window.matchMedia(${JSON.stringify(
+  PLAIN_SITE_QUERY
+)}).matches){window.location.replace(${JSON.stringify(
+  PLAIN_SITE_PATH
+)})}}catch(e){}})();`;
 
 export default function Home() {
   return (
     <>
-      <a
-        href="#projects"
-        className="sr-only z-[80] rounded-full bg-accent px-4 py-2 font-display text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-      >
-        Skip to content
-      </a>
-      <Backdrop />
-      <Nav />
-      <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <Skills />
-        <Projects />
-        <Footer />
-      </main>
+      <script dangerouslySetInnerHTML={{ __html: toPlainSite }} />
+      <Entrance />
+      <noscript>
+        <p className="fixed inset-x-0 bottom-6 z-30 text-center">
+          <a href={PLAIN_SITE_PATH} className="text-accent underline">
+            Continue to the site
+          </a>
+        </p>
+      </noscript>
     </>
   );
 }

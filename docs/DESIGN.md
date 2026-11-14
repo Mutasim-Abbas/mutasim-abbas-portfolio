@@ -2,6 +2,7 @@
 
 > Implementation-ready spec. Frontend builds from this without follow-up questions.
 > Stack: Next.js (App Router) + TypeScript · Tailwind CSS · Framer Motion · lucide-react · optional React Three Fiber.
+> The 3D entrance that the site sits inside is specified in §13.
 > This document is the source of truth. Where it and any component you pull from 21st.dev disagree, this wins — re-skin the component.
 
 ---
@@ -527,3 +528,109 @@ Pull the *pattern*, then re-skin to these tokens (dark bg, green accent, glass r
 9. **Self-hosted fonts** via `@fontsource` (offline-safe). Families locked: Plus Jakarta Sans, Inter, Instrument Serif, JetBrains Mono.
 10. **VisSort is the flex** — give it the most visual weight in the Projects section.
 ```
+
+---
+
+## 13. Entrance — 3D Desk Scene
+
+> Added 2026-11-14. The site in §6 is unchanged; this is the room it now lives in.
+> Reference: henryheffernan.com for the *sequence* only (boot → desk → fly into the monitor).
+
+**One line:** _a real desk in a bright studio, with the terminal from §0 on its monitor._
+
+> Revised 2026-11-14 after the first build: the dark, monitor-lit room read as moody but not as
+> real. Shadows and contact darkening are what make a render look real, and neither shows in the
+> dark — so the room is now pale and evenly lit, and the furniture is real models.
+
+### 13.1 Sequence (four states)
+| State | What is on screen | How it ends |
+|---|---|---|
+| `boot` | Terminal window on the §6 backdrop. Lines report real load steps (WebGL context, scene, site). | START button or Enter |
+| `intro` | The studio from a distance. The monitor powers on; camera dollies in. | Ends by itself (~3 s) |
+| `desk` | Resting three-quarter view of the desk, slight pointer parallax. Hint: "Click to sit down". | Click anywhere / Enter |
+| `screen` | Camera faces the monitor; the screen fills ~86% of the viewport height and is interactive. | "Back to desk" or Esc |
+
+### 13.2 Scene rules
+- **Bright and even.** Pale grey wall and floor, a coded studio rig (a pale dome and three
+  softboxes as the environment, one directional key light for shadows). The boot screen stays
+  dark; the room is the lights coming on.
+- **Real furniture.** Desk, chair, lamp and plant are CC0 models from Poly Haven
+  (`public/models/README.md`). They keep their own material colours — steel, brown leather, a
+  green plant — except the lamp, whose orange paint is turned black in code (its wear texture is
+  kept; only the hue is removed). The chair and the lamp both face the desk. §12.1's one-accent rule governs the *interface*; a photograph of a
+  room is allowed to contain a lamp.
+- **Built in code:** monitor, keyboard, mouse, three stacked books, and boxing gloves on a wall
+  hook. The monitor's faint spill on the desk is the only place `--accent #5ED29C` appears in the
+  room.
+- **On the wall:** a framed photograph of an F-15 above the clouds, centred over the monitor
+  (public domain; `public/wall/README.md`). It replaced a row of self-sorting bars on
+  2026-11-14, at Mutasim's request.
+- **Nothing else.** No clutter: every object is either furniture or says something about Mutasim.
+- **The screen** is a live page in an iframe placed on the monitor glass, not a screenshot:
+  the desktop of §14 (`/desktop`). It is inert until the `screen` state, then fully interactive.
+
+### 13.3 Chrome (DOM over the canvas)
+- Top-left: name, role, local time — `.label-mono`, glass pills, 12px radius.
+- Top-right: "Plain site" link (always), "Back to desk" (in `screen`).
+- Bottom-centre: one hint line, `.label-mono`, `--text-muted`.
+
+### 13.4 Budget and fallback
+- < 40k triangles (about 35k today: 29k in the four models, the rest built in code), one
+  shadow-casting light, `dpr` capped at 2 (1.5 on mid-tier hardware).
+- Ambient occlusion and soft shadow maps on high-tier hardware only; mid-tier gets the same room
+  with baked contact shadows and no post-processing.
+- Models total about 1.4 MB (meshopt + WebP) and load behind the boot screen.
+- Render on demand once the camera settles in `screen`, so scrolling the site is not competing
+  with a 60 fps canvas.
+- **Never shown to:** viewports under 900px, coarse pointers, `prefers-reduced-motion: reduce`, or
+  browsers without WebGL. Those go straight to `/site` before first paint.
+- The canvas chunk is lazy-loaded; the boot screen is plain HTML and paints without it.
+
+### 13.5 Accessibility
+- START, the plain-site link and "Back to desk" are real focusable controls with visible focus.
+- Enter starts and sits down; Esc stands back up — also when focus is inside the site.
+- The canvas is `aria-hidden`; the entrance carries a text summary and a link to `/site` for
+  screen readers and for visitors without JavaScript.
+
+---
+
+## 14. The Desktop (what is on the monitor)
+
+> Added 2026-11-14. Reference: the desktop inside henryheffernan.com — a windowed "showcase" with
+> a sidebar, desktop icons and a taskbar. Take the *structure*; the look is ours.
+
+**One line:** _a small operating system whose only job is to show Mutasim's work._
+
+### 14.1 What is the same as the reference, and what is not
+| | Reference | Ours |
+|---|---|---|
+| Structure | Desktop icons, one main window, sidebar of sections, taskbar with clock | Same |
+| Chrome | Windows 95: grey bevels, blue title bar, teal wallpaper | Flat 2px ink outlines with hard offset shadows; green title bar; a wallpaper of hills at first light in the brand greens, drawn as an SVG |
+| Type | Bitmap UI font, chunky display serif | JetBrains Mono for everything, Instrument Serif for headings (§2 families, nothing new) |
+| Extras | Games (Doom, Oregon Trail…) | A terminal that answers from the site's content, one window per star project, credits |
+
+### 14.2 Tokens (scoped to `.os-root`, in `app/desktop/desktop.css`)
+| Token | Value | Use |
+|---|---|---|
+| `--os-wall` | `#12382c` | behind the wallpaper (`public/wallpaper.svg`) until it loads |
+| `--os-ink` | `#111715` | text, every border |
+| `--os-paper` | `#f3f0e7` | window body |
+| `--os-chrome` | `#dbd7cb` | taskbar, buttons |
+| `--os-title` | `#1e6a4b` | active title bar (white text, 6.5:1) |
+| `--os-accent` | `#5ed29c` | hover, focus ring — the brand green |
+| `--os-link` | `#17603f` | links on paper (6.6:1) |
+
+The window body is **light** on purpose: it is a document on a retro desktop, and it reads
+against the pale studio around the monitor. The dark theme of §1 still governs `/site`.
+
+### 14.3 Rules
+- **One root size.** `.os-root` sets `font-size: clamp(11px, 1.15vw, 15px)` and everything else is
+  in `em`, so the desktop fits whatever size the monitor frame is.
+- **Windows** are positioned and sized in percent of the desktop area. They drag by the title bar,
+  minimise, maximise (button or double-click) and close. A minimised window stays mounted.
+- **Single click** opens an icon. This is a portfolio, not a file manager.
+- **Showcase** opens by itself, with five pages: home, about, skills, projects, contact.
+- **Content** comes from `lib/content.ts` only — the showcase, the project windows and the
+  terminal cannot disagree with `/site`.
+- **Menu** lists every app, then "Plain site" and, when framed by the entrance, "Stand up".
+- `/desktop` is `noindex` with its canonical at `/site`.

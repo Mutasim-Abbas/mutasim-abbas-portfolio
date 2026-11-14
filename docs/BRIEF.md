@@ -17,12 +17,35 @@ Blend of two reference templates:
   motionsites GIFs, no higgs.ai project images). Replace all with real content + tasteful
   coding-themed visuals.
 
+## Entrance — 3D desk scene (added 2026-11-14)
+The locked direction above is opened in one place: the site is now entered through a 3D scene.
+- **Reference:** henryheffernan.com — a boot screen, a 3D desk, and a camera that flies into the
+  monitor. Take the idea, not the scene: his is a light-grey studio with a retro CRT running a
+  Windows 95 desktop.
+- **Ours:** a bright, realistic studio — steel desk, leather chair, lamp, plant — with one
+  monitor showing the dark site. One click flies the camera into the screen, and the site
+  described in the rest of this brief is what is on it. (First built as a dark monitor-lit room;
+  changed on 2026-11-14 because it did not read as real.)
+- **Personal objects:** boxing gloves (four years in the ring), three books (three spoken
+  languages), and a framed photograph of an F-15 on the wall.
+- **On the monitor:** a small desktop "operating system" — icons, a windowed Showcase with a
+  sidebar of sections, a taskbar and clock — after the desktop inside the reference site, in our
+  own palette and type (`docs/DESIGN.md` §14). `/site` stays as the plain version.
+- **Intro:** a terminal boot sequence in the code green. It reports real load steps, never a fake
+  progress bar.
+- **Fallback:** phones, touch devices, reduced-motion visitors and browsers without WebGL get the
+  plain site at `/site`. A "plain site" link stays visible on the entrance at all times.
+- **Assets:** furniture models must be CC0 (Poly Haven); the four in use are credited in
+  `public/models/README.md`. Anything without a CC0 source — the boxing gloves, for one — is
+  built in code. Never reuse the reference site's models or textures.
+
 ## Tech stack (locked)
 - **Next.js + TypeScript** (App Router)
 - **Tailwind CSS**
 - **Framer Motion** (motion/interactions)
 - **lucide-react** (icons)
-- Optional subtle 3D via **React Three Fiber** if it strengthens the hero without hurting perf.
+- **React Three Fiber + drei** for the 3D entrance (see "Entrance" below). The site itself
+  stays free of WebGL.
 - Deploy target: **Vercel** (free). Build must be static-friendly.
 - Windows dev environment (PowerShell). Keep commands cross-platform.
 

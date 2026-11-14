@@ -7,10 +7,37 @@ High-end single-page portfolio, designed and built as a working proof of skill.
 ## Stack
 
 Next.js 14 (App Router, static export) · TypeScript (strict) · Tailwind CSS ·
-Framer Motion · lucide-react. Self-hosted fonts via `@fontsource` (Plus Jakarta
+Framer Motion · lucide-react · three.js / React Three Fiber (entrance only).
+Self-hosted fonts via `@fontsource` (Plus Jakarta
 Sans, Inter Variable, Instrument Serif, JetBrains Mono). Single dark theme,
 code-green accent, liquid-glass surfaces, canvas particle field, reduced-motion
 fallbacks throughout.
+
+## Entrance
+
+On a desktop the site opens on a 3D desk scene (`/`): a terminal boot screen, a
+bright studio with a real desk, chair, lamp and plant, and one click that flies
+the camera into the monitor. What is on that screen is a real page — an iframe
+of `/desktop`, a small desktop "operating system" with a windowed Showcase,
+project windows, a terminal and a taskbar — sized so that, seated, one frame
+pixel is one screen pixel.
+
+- **Plain site:** `/site` is the whole portfolio with no WebGL. Viewports under
+  900px, touch devices, `prefers-reduced-motion` and browsers without WebGL are
+  sent there before first paint, and the entrance always shows a link to it.
+- **Keys:** Enter starts and sits down; Esc stands back up, also from inside
+  the site.
+- **Cost:** three.js is a lazy chunk, so it is not in the bundle that paints
+  the boot screen. Once the camera settles the canvas renders on demand.
+- **Objects:** the desk, chair, lamp and plant are CC0 models from Poly Haven
+  (`public/models/README.md`, 1.4 MB in total). The monitor, keyboard, three
+  books and boxing gloves are built in code. The framed F-15 over the monitor
+  is a public-domain U.S. Air Force photo (`public/wall/README.md`).
+- **Look:** a coded studio lighting rig, soft shadows and ambient occlusion —
+  no HDRI or other runtime download.
+
+Spec: `docs/DESIGN.md` §13. Code: `components/entrance/`, `lib/scene.ts`,
+`lib/entrance.ts`.
 
 ## Commands
 
