@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useReducer, useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence } from "framer-motion";
 import { BootScreen } from "@/components/entrance/BootScreen";
 import { Hud } from "@/components/entrance/Hud";
@@ -13,6 +14,12 @@ import {
   PLAIN_SITE_QUERY,
   type BootStep,
 } from "@/lib/entrance";
+
+// Browser-only and split out: three.js loads behind the boot screen, never
+// before it.
+const DeskCanvas = dynamic(() => import("@/components/entrance/DeskCanvas"), {
+  ssr: false,
+});
 
 /**
  * The 3D entrance (§13). Owns the phase and the boot status; the canvas, the
@@ -63,8 +70,9 @@ export function Entrance() {
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-bg">
-      {/* The canvas mounts here once `tier` is known. */}
-      <span hidden data-tier={tier ?? "pending"} data-mark={typeof mark} />
+      {tier && (
+        <DeskCanvas phase={phase} tier={tier} mark={mark} dispatch={dispatch} />
+      )}
 
       {phase !== "boot" && (
         <Hud phase={phase} onStand={() => dispatch("STAND")} />
