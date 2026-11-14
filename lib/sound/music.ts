@@ -168,6 +168,22 @@ export function startMusic(graph: Graph): () => void {
   music.gain.setValueAtTime(0, start);
   music.gain.linearRampToValueAtTime(LEVEL.music, start + FADE_IN);
 
+  // The pad passes through a low-pass that opens and closes very slowly, so
+  // the same four chords are never quite the same colour twice. The period is
+  // deliberately not a multiple of the chord length.
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = 1100;
+  filter.Q.value = 0.4;
+  filter.connect(music);
+
+  const drift = ctx.createOscillator();
+  drift.frequency.value = 1 / 37;
+  const depth = ctx.createGain();
+  depth.gain.value = 350;
+  drift.connect(depth).connect(filter.frequency);
+  drift.start();
+
   let chordAt = start + 0.1;
   let step = 0;
   // The first bell waits until the first chord has arrived underneath it.
@@ -182,7 +198,7 @@ export function startMusic(graph: Graph): () => void {
     if (bellAt < now) bellAt = now + 0.1;
 
     while (chordAt < now + LOOKAHEAD) {
-      playChord(music, PROGRESSION[step % PROGRESSION.length], chordAt);
+      playChord(filter, PROGRESSION[step % PROGRESSION.length], chordAt);
       chordAt += CHORD_SECONDS;
       step++;
     }
@@ -208,5 +224,10 @@ export function startMusic(graph: Graph): () => void {
     const now = ctx.currentTime;
     music.gain.cancelScheduledValues(now);
     music.gain.setTargetAtTime(0, now, 0.3);
+    // Unplug the pad once the fade has made it inaudible.
+    window.setTimeout(() => {
+      drift.stop();
+      filter.disconnect();
+    }, 2000);
   };
 }
