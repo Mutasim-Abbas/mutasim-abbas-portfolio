@@ -17,9 +17,10 @@ fallbacks throughout.
 
 On a desktop the site opens on a 3D desk scene (`/`): a terminal boot screen, a
 bright studio with a real desk, chair, lamp and plant, and one click that flies
-the camera into the monitor. What is on that screen is the real site — an iframe of `/site` placed
-on the monitor glass and sized so that, seated, one frame pixel is one screen
-pixel.
+the camera into the monitor. What is on that screen is a real page — an iframe
+of `/desktop`, a small desktop "operating system" with a windowed Showcase,
+project windows, a terminal and a taskbar — sized so that, seated, one frame
+pixel is one screen pixel.
 
 - **Plain site:** `/site` is the whole portfolio with no WebGL. Viewports under
   900px, touch devices, `prefers-reduced-motion` and browsers without WebGL are
