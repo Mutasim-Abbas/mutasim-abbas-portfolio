@@ -28,6 +28,9 @@ The locked direction above is opened in one place: the site is now entered throu
   changed on 2026-11-14 because it did not read as real.)
 - **Personal objects:** boxing gloves (four years in the ring), three books (three spoken
   languages), and a wall piece of sorting bars (VisSort).
+- **On the monitor:** a small desktop "operating system" — icons, a windowed Showcase with a
+  sidebar of sections, a taskbar and clock — after the desktop inside the reference site, in our
+  own palette and type (`docs/DESIGN.md` §14). `/site` stays as the plain version.
 - **Intro:** a terminal boot sequence in the code green. It reports real load steps, never a fake
   progress bar.
 - **Fallback:** phones, touch devices, reduced-motion visitors and browsers without WebGL get the
