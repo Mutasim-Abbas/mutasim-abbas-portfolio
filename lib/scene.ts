@@ -34,7 +34,7 @@ export const POSES = {
   /** Where the camera waits during boot, and where the intro starts. */
   wide: { position: [4.2, 3.0, 7.0], target: [-0.2, 0.7, 0.15] },
   /** Resting three-quarter view. */
-  desk: { position: [1.9, 1.85, 3.5], target: [-0.2, 0.7, 0.15] },
+  desk: { position: [2.05, 1.95, 3.8], target: [-0.2, 0.68, 0.15] },
 } as const satisfies Record<string, Pose>;
 
 /** Share of the viewport height the screen fills once seated (§13.1). */
