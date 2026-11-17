@@ -3,6 +3,7 @@
 High-end single-page portfolio, designed and built as a working proof of skill.
 
 **▶ Live: https://mutasim-abbas-portfolio.vercel.app**
+(blocked on your network? Same site: https://mutasim-abbas.github.io/mutasim-abbas-portfolio/)
 
 ## Stack
 
