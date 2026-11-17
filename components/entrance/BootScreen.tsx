@@ -6,7 +6,7 @@ import { Backdrop } from "@/components/Backdrop";
 import { Button } from "@/components/ui/Button";
 import {
   isBooted,
-  PLAIN_SITE_PATH,
+  PLAIN_SITE_ROUTE,
   type BootStatus,
   type BootStep,
 } from "@/lib/entrance";
@@ -95,7 +95,7 @@ export function BootScreen({ status, onStart }: BootScreenProps) {
               "Loading…"
             )}
           </Button>
-          <Button href={PLAIN_SITE_PATH} variant="ghost">
+          <Button href={PLAIN_SITE_ROUTE} variant="ghost">
             Plain site <ArrowRight size={18} aria-hidden />
           </Button>
         </div>

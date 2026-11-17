@@ -45,8 +45,15 @@ export const isBooted = (status: BootStatus) =>
  */
 export const STAND_MESSAGE = "entrance:stand";
 
-/** Where everyone who cannot or should not get the 3D scene is sent. */
-export const PLAIN_SITE_PATH = withBase("/site");
+/**
+ * Where everyone who cannot or should not get the 3D scene is sent.
+ *
+ * Two forms, because Next's <Link> adds the base path itself: hand it the
+ * route, or the prefix appears twice on GitHub Pages. Plain <a> tags and
+ * window.location get the path, which already carries the prefix.
+ */
+export const PLAIN_SITE_ROUTE = "/site";
+export const PLAIN_SITE_PATH = withBase(PLAIN_SITE_ROUTE);
 
 /**
  * Visitors who never see the entrance (§13.4): small viewports, touch-first

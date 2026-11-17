@@ -23,9 +23,11 @@
   font-size: clamp(11px, 1.15vw, 15px);
   line-height: 1.5;
   color: var(--os-ink);
-  /* --os-wall shows only until the wallpaper has loaded. The path is literal:
-     CSS url() is not rewritten by Next's basePath (see next.config.mjs). */
-  background: var(--os-wall) url("/wallpaper.svg") center / cover no-repeat;
+  /* --os-wall shows only until the wallpaper has loaded. The path is
+     relative so Next bundles the file under the build's basePath; a literal
+     root path would not be rewritten (see next.config.mjs). */
+  background: var(--os-wall) url("../../public/wallpaper.svg") center / cover
+    no-repeat;
   scrollbar-color: var(--os-ink) var(--os-chrome);
   scrollbar-width: thin;
 }

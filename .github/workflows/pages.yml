@@ -1,0 +1,55 @@
+name: Publish the GitHub Pages mirror
+
+# Vercel is the main deploy and builds by itself. This builds the same commit
+# with the /<repo-name> prefix GitHub Pages needs, and commits the result to
+# the gh-pages branch, which Pages serves (Settings → Pages → Deploy from a
+# branch → gh-pages). See next.config.mjs for why the mirror exists.
+#
+# It pushes a branch rather than using actions/deploy-pages: that job is what
+# timed out for two weeks the last time this site had a Pages copy.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        # npm install (not ci): lockfiles written on another OS can omit
+        # Linux-only optional deps, which strict `npm ci` rejects.
+        run: npm install --no-audit --no-fund
+
+      - name: Build with the Pages prefix
+        run: npm run build
+        env:
+          PAGES_BASE_PATH: /${{ github.event.repository.name }}
+
+      - name: Commit the build to gh-pages
+        working-directory: out
+        run: |
+          # Next writes _next/, which Jekyll would hide without this.
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
