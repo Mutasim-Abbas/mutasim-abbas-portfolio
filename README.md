@@ -60,12 +60,28 @@ Pushes to `main` deploy automatically to Vercel, which type-checks and builds
 from `next.config.mjs`'s static export. No environment variables, no server, no
 secrets.
 
-Vercel is the only target. This also deployed to GitHub Pages as a project site
-until 2026-08-07, which meant a `basePath` of `/mutasim-abbas-portfolio` on that
-copy; both the second copy and the prefix are gone. The Pages copy was retired
-because its deploy job had been timing out inside GitHub's Pages backend since
-2026-07-22 while the build job kept passing, so it silently served a two-week-old
-build with nothing reporting a failure that mattered.
+### GitHub Pages mirror
+
+Some networks block every `*.vercel.app` address: the TLS handshake is cut off
+whenever the browser asks for a `vercel.app` name, while the same Vercel server
+answers for other names and `github.io` gets through. Visitors on those networks
+get the same build from GitHub Pages instead:
+https://mutasim-abbas.github.io/mutasim-abbas-portfolio/
+
+`.github/workflows/pages.yml` builds every push to `main` again with
+`PAGES_BASE_PATH=/mutasim-abbas-portfolio` and force-pushes the result to the
+`gh-pages` branch, which Pages serves (Settings → Pages → Deploy from a branch →
+`gh-pages` / root). Vercel builds with the prefix empty.
+
+The prefix is why asset paths go through `withBase()` in `lib/content.ts`, why
+CSS textures are imported rather than written as `/…` URLs, and why Next's
+`<Link>` gets routes (`/site`) rather than prefixed paths: it adds the prefix
+itself.
+
+An earlier Pages copy was retired on 2026-08-07 after its
+`actions/deploy-pages` job timed out for two weeks and it silently served a
+stale build. Publishing to a branch does not use that job. To check the mirror
+is current, compare the `gh-pages` head's message (`Publish <sha>`) with `main`.
 
 ## Structure
 
