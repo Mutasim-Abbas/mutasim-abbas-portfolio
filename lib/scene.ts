@@ -43,9 +43,14 @@ export const SCREEN_FILL = 0.84;
 const SCREEN_FILL_WIDTH = 0.94;
 
 /**
- * CSS pixel size of the site frame. Chosen so that, seated, one frame pixel is
- * one screen pixel — the site is laid out at the size it is actually seen at,
- * instead of being rendered at some fixed size and scaled.
+ * The smallest resolution the desktop is laid out at. Below it the apps do not
+ * fit their windows, so on small viewports the frame is laid out at this size
+ * and scaled down onto the glass, the way a real monitor shrinks a desktop.
+ */
+const MIN_LAYOUT = { width: 1152, height: 720 } as const;
+
+/**
+ * CSS pixel size the site frame covers on the visitor's screen once seated.
  */
 export function screenPixels(viewportWidth: number, viewportHeight: number) {
   const aspect = SCREEN.width / SCREEN.height;
@@ -57,6 +62,16 @@ export function screenPixels(viewportWidth: number, viewportHeight: number) {
     height = width / aspect;
   }
   return { width: Math.round(width), height: Math.round(height) };
+}
+
+/**
+ * CSS pixel size the site frame is laid out at. On large viewports it equals
+ * screenPixels(), so one frame pixel is one screen pixel; on small ones it is
+ * held at MIN_LAYOUT and the frame is scaled down to fit the panel.
+ */
+export function layoutPixels(shown: { width: number; height: number }) {
+  if (shown.height >= MIN_LAYOUT.height) return shown;
+  return { ...MIN_LAYOUT };
 }
 
 /**

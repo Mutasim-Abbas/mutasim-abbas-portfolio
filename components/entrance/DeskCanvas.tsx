@@ -13,7 +13,13 @@ import { ContactShadows } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import type { Tier } from "@/lib/capability";
 import type { BootStep, EntranceAction, Phase } from "@/lib/entrance";
-import { CAMERA_FOV, POSES, screenPixels, seatedPose } from "@/lib/scene";
+import {
+  CAMERA_FOV,
+  POSES,
+  layoutPixels,
+  screenPixels,
+  seatedPose,
+} from "@/lib/scene";
 import { Books } from "@/components/entrance/scene/Books";
 import { CameraRig } from "@/components/entrance/scene/CameraRig";
 import { Chair } from "@/components/entrance/scene/Chair";
@@ -80,6 +86,8 @@ export default function DeskCanvas({
     () => screenPixels(viewport.width, viewport.height),
     [viewport]
   );
+  // The desktop is laid out at least at MIN_LAYOUT and scaled onto the glass.
+  const layout = useMemo(() => layoutPixels(pixels), [pixels]);
   const seat = useMemo(
     () => seatedPose(pixels.height, viewport.height),
     [pixels, viewport]
@@ -128,7 +136,7 @@ export default function DeskCanvas({
         <Room />
         <Monitor
           phase={phase}
-          pixels={pixels}
+          pixels={layout}
           onSiteLoad={onSiteLoad}
           onEscape={onEscape}
           listen={listen}
